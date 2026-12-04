@@ -1,0 +1,7 @@
+{{ with index hugo.Data.sources . }}
+<div class="source-note">
+  <a href="{{ .url }}">{{ .publisher }} <span aria-hidden="true">↗</span></a>
+  <cite lang="{{ .lang }}">{{ .original }}</cite>
+  <p>{{ .note }}</p>
+</div>
+{{ end }}

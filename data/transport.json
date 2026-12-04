@@ -6,7 +6,9 @@
     "url": "https://www.nra.gov.cn/xwzx/xwxx/xwlb/202506/t20250627_349122.shtml",
     "action": "https://www.12306.cn/en/",
     "time": "Fastest published journey: 2 hr 2 min at the line’s launch. Check 12306 for your date.",
-    "sourceName": "National Railway Administration"
+    "sourceName": "National Railway Administration",
+    "original": "渝厦高铁重庆东至黔江段开通运营",
+    "lang": "zh-Hans"
   },
   "rail-furong": {
     "title": "Zhangjiajie West → Furongzhen",
@@ -15,7 +17,9 @@
     "url": "https://www.hunan.gov.cn/hnszf/hnyw/sy/hnyw1/202608/t20260823_34049265.html",
     "action": "https://www.12306.cn/en/",
     "time": "About 40 minutes on the train in Hunan’s August 2026 report.",
-    "sourceName": "Hunan provincial report"
+    "sourceName": "Hunan provincial report",
+    "original": "一峰引领群峰秀——“大张家界”之“核”何以带动全域",
+    "lang": "zh-Hans"
   },
   "furong-hefeng": {
     "title": "Furong Ancient Town → Rongmei, Hefeng",
@@ -31,54 +35,80 @@
     "url": "https://www.hfpsly.com/problem.html",
     "action": "https://www.hfpsly.com/comp/portalResNews/list.do?cid=5&compId=portalResNews_list-16345196091018240",
     "time": "Operator’s driving estimates: about 20 minutes from Rongmei to the canyon and about 2½ hours between the canyon and Enshi railway station.",
-    "sourceName": "Pingshan Canyon operator FAQ"
+    "sourceName": "Pingshan Canyon operator",
+    "original": "常见问题",
+    "lang": "zh-Hans"
   },
   "park": {
     "title": "Zhangjiajie West → Wulingyuan and park gates",
     "mode": "Taxi or confirmed shuttle · park eco-buses",
     "detail": "Use Wulingyuan (武陵源) as your hotel base and confirm your first trail’s entrance with your host. The eastern gate is handy for Bailong Elevator connections. For Golden Whip Stream, agree on the best open access point and allow time for shuttles. Keep the park’s final downhill transport in mind.",
-    "url": "https://whc.unesco.org/en/list/640/"
+    "url": "https://whhlyt.hunan.gov.cn/whhlyt/english/Tourism/NationalForestParks/202205/t20220530_24762927.html",
+    "sourceName": "Hunan provincial tourism department",
+    "original": "Zhangjiajie National Forest Park",
+    "lang": "en"
   },
   "pipa": {
     "title": "Pipa Mountain Park",
     "mode": "Metro + uphill walk",
     "detail": "From Qixinggang, follow the Chinese park name through Yuzhong’s local streets. Expect steps and sloping paths.",
-    "url": "https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202403/t20240322_13056848.html"
+    "url": "https://post.smzdm.com/p/axkwwkq3/",
+    "sourceName": "旺旺小仙贝 · RedNote, via SMZDM",
+    "original": "重庆渝中老城半日游：七星岗民国历史与慢生活Citywalk攻略",
+    "lang": "zh-Hans"
   },
   "huangge": {
     "title": "Huangge trail and Huangjueya",
     "mode": "Walking + optional downhill taxi",
     "detail": "Ask for the lower trail entrance from Shangxinjie and confirm any detours. The many steps can be slick after rain. Walk on to the old street and Laojundong, then use road transport for Huangjueping.",
-    "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202511/t20251128_15196810.html"
+    "url": "https://www.insidentally.com/articles/000023/",
+    "sourceName": "insidentally · Photo journal",
+    "original": "黄桷垭老街与黄葛古道",
+    "lang": "zh-Hans"
   },
   "laojun": {
     "title": "Laojundong Taoist Temple",
     "mode": "Uphill walking",
     "detail": "Combine it with the Huangge trail and old street. Confirm current access at the temple and take the steps slowly.",
-    "url": "https://www.zhihu.com/tardis/bd/ans/704080235"
+    "url": "https://www.zhihu.com/tardis/bd/ans/704080235",
+    "sourceName": "Zhihu · Chongqing walking notes",
+    "original": "重庆有哪些可以安静呆一下午的地方？",
+    "lang": "zh-Hans"
   },
   "huangjueping": {
     "title": "Huangjueping street art",
     "mode": "Metro or taxi + walking",
     "detail": "Save 黄桷坪涂鸦一条街. Treat Huangjueping as a separate district from Huangjueya Old Street, and leave time to cross town.",
-    "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/"
+    "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/",
+    "sourceName": "阿星探店 · Bilibili",
+    "original": "重庆涂鸦一条街，麻辣豆花饭老店，豌豆蹄花汤，阿星逛交通老茶馆",
+    "lang": "zh-Hans"
   },
   "teahouse": {
     "title": "Jiaotong Teahouse",
     "mode": "Walk from Graffiti Street",
     "detail": "Use the Chinese name 交通茶馆 with Huangjueping. Check opening details on the day and bring cash in case your payment app stalls.",
-    "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/"
+    "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/",
+    "sourceName": "阿星探店 · Bilibili",
+    "original": "重庆涂鸦一条街，麻辣豆花饭老店，豌豆蹄花汤，阿星逛交通老茶馆",
+    "lang": "zh-Hans"
   },
   "yangjiajie": {
     "title": "Yangjiajie, Zhangjiajie National Forest Park",
     "mode": "Park shuttle and hiking",
     "detail": "Choose an open trail and check its stairs, exposed sections and return shuttle. Save a little extra time for the way back to your gate.",
-    "url": "https://whc.unesco.org/en/list/640/"
+    "url": "https://whhlyt.hunan.gov.cn/whhlyt/english/Tourism/NationalForestParks/202205/t20220530_24762927.html",
+    "sourceName": "Hunan provincial tourism department",
+    "original": "Zhangjiajie National Forest Park",
+    "lang": "en"
   },
   "dunhuang": {
     "title": "Dunhuang · a separate Silk Road trip",
     "mode": "Separate domestic flight or rail planning",
     "detail": "Set aside time for Mingsha Mountain and Crescent Lake, the Silk Road Heritage City visitor attraction, and the Mogao Caves. Check Mogao reservations with the Dunhuang Academy. Verify the active entrance and operating status of Heritage City locally.",
-    "url": "https://www.dha.ac.cn/"
+    "url": "https://www.dha.ac.cn/",
+    "sourceName": "Dunhuang Academy",
+    "original": "敦煌研究院",
+    "lang": "zh-Hans"
   }
 }

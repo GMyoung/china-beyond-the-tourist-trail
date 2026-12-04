@@ -1,7 +1,7 @@
 <section id="apps" class="feed-section apps-section" aria-labelledby="apps-title">
   {{ partial "chapter.html" (dict "id" "apps-title" "title" "Apps to download") }}
   <div class="container feed-body">
-    <p class="feed-lede">Start with Alipay for payments, WeChat for messages and AMap for directions. Install them while you can still receive verification texts on your home number.</p>
+    <p class="feed-lede">Start with Alipay for payments, WeChat for messages and AMap for directions. Install them while you can still receive verification texts on your home number. The order is our suggestion for a first visit. App features and download links come from the publishers.</p>
     {{ range $priority := slice "Essential" "Recommended" "Optional" }}
     <h3 class="app-tier">{{ $priority }}</h3>
     <ul class="downloads">
@@ -13,7 +13,7 @@
         <div class="download-actions">
           <a href="{{ $asset.store }}" aria-label="Download {{ .name }} for iPhone">Download for iPhone ↗</a>
           {{ if $asset.android }}<a href="{{ $asset.android }}" aria-label="Download {{ .name }} for Android">Download for Android ↗</a>{{ else }}<a href="#app-alipay">Use DiDi inside Alipay ↗</a>{{ end }}
-          <a class="publisher" href="{{ .url }}">Publisher website ↗</a>
+          <a class="publisher" href="{{ .url }}">{{ .name }} website ↗</a>
         </div>
       </li>{{ end }}
     </ul>{{ end }}

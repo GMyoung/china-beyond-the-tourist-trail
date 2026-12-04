@@ -25,6 +25,10 @@ function openTransport(id) {
   time.hidden = !info.time;
   time.textContent = info.time ?? "";
   document.querySelector("#transport-description").textContent = info.detail;
+  const original = document.querySelector("#transport-original");
+  original.hidden = !info.original;
+  original.textContent = info.original ?? "";
+  original.lang = info.lang ?? "en";
   const source = document.querySelector("#transport-source");
   source.href = info.url;
   source.textContent = (info.sourceName ?? "Source") + " ↗";

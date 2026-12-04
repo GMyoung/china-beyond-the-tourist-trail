@@ -5,18 +5,11 @@
   <img class="hero-photo" src="{{ .path | relURL }}" alt="{{ .caption }}" fetchpriority="high" decoding="async">
   {{ end }}
   <div class="hero-shade"></div>
-  <div class="container text-center position-relative">
+  <div class="container cover-content position-relative">
     <p class="cover-byline">Made by Harvey Yang{{ with site.Params.recipient }} for {{ . }}{{ end }}</p>
-    <h1 id="hero-title" class="display-2 mb-3 text-shadow">China Beyond<br> the Tourist Trail</h1>
+    <h1 id="hero-title" class="display-2 mb-3 text-shadow">China Beyond<br><em>the Tourist Trail</em></h1>
     <p class="hero-subtitle">{{ site.Params.description }}</p>
-    <div class="route-tags d-flex flex-wrap justify-content-center">
-      <a href="#chongqing">City walk</a>
-      <a href="#zhangjiajie">Mountain trails</a>
-      <a href="#furong">Ancient towns</a>
-      <a href="#pingshan">Canyons</a>
-      <a href="#apps">Download apps</a>
-    </div>
-    <div class="hero-actions"><a class="btn btn-primary" href="#explore">Start exploring <span aria-hidden="true">↓</span></a><button class="hero-secondary" type="button" data-share>Copy guide link <span aria-hidden="true">↗</span></button></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#explore">Read the guide <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#trip-picks">Which trip fits you?</a><button class="hero-secondary" type="button" data-share>Copy guide link <span aria-hidden="true">↗</span></button></div>
     <p id="share-status" class="share-status" role="status"></p>
   </div>
   <p class="hero-caption">Zhangjiajie · Pillars below Tianzi Mountain</p>
@@ -40,4 +33,5 @@
 {{ partial "checklist.html" . }}
 {{ partial "guides.html" . }}
 {{ partial "business.html" . }}
+{{ partial "trip-picks.html" . }}
 {{ end }}

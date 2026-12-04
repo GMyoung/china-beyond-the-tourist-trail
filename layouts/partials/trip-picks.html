@@ -1,0 +1,13 @@
+<section id="trip-picks" class="trip-picks feed-section" aria-labelledby="picks-title">
+  {{ partial "chapter.html" (dict "title" "Which trip fits you?" "id" "picks-title") }}
+  <div class="container feed-body">
+    <div class="picks-intro"><h3>A few journeys<br><em>worth taking.</em></h3><p>For a first visit, we would start with the rail route through Chongqing and Hunan. If a particular landscape or meal is what brought you here, build your trip around that instead. These are our combinations for Leslie.</p></div>
+    <div class="trip-spreads">{{ range hugo.Data.trips }}
+      <article class="trip-spread">{{ with index hugo.Data.photos .photo }}<img loading="lazy" decoding="async" src="{{ .path | relURL }}" alt="{{ .caption }}">{{ end }}
+        <div class="trip-copy"><p class="trip-route">{{ .route }}</p><h4>{{ .title }}</h4><p>{{ .why }}</p><p class="trip-tradeoff">{{ .tradeoff }}</p>
+          <a class="trip-action" href="#{{ .target }}">{{ .action }} ↑</a>
+          <details class="trip-sources"><summary>Original sources</summary>{{ range .refs }}{{ partial "source-note.html" . }}{{ end }}</details>
+        </div>
+      </article>{{ end }}</div>
+  </div>
+</section>

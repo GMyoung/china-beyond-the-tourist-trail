@@ -1,7 +1,7 @@
 <section class="section itinerary" id="itinerary" aria-labelledby="itinerary-title">
   {{ partial "chapter.html" (dict "id" "itinerary-title" "title" "Travel connections") }}
   <div class="container feed-body">
-    <p class="feed-lede">Rail links Chongqing, Zhangjiajie and Furong. Add the mountain roads of western Hubei if you want to reach the canyon. Open a connection for station names, booking links and sourced travel times.</p>
+    <p class="feed-lede">Rail links Chongqing, Zhangjiajie and Furong. Add the mountain roads of western Hubei if you want to reach the canyon. These two combinations were assembled for this guide. Open a connection for the railway report, mapped road or operator advice behind each leg.</p>
     <div class="route-tabs d-flex flex-wrap gap-2 mb-4" aria-label="Choose connections to show">
       <button type="button" class="btn btn-primary" data-route="full" aria-pressed="true">Rail &amp; mountain roads</button>
       <button type="button" class="btn btn-outline-primary" data-route="relaxed" aria-pressed="false">Chongqing &amp; Hunan by rail</button>
@@ -18,7 +18,7 @@
             <details class="connection-card" {{ if eq $i 0 }}open{{ end }}>
               <summary><small>{{ .mode }}</small><strong>{{ .title }}</strong></summary>
               <div class="connection-copy"><p>{{ .detail }}</p>{{ with .time }}<p class="source-time">{{ . }}</p>{{ end }}
-              <div class="inline-links"><a href="{{ .url }}">{{ .sourceName }} ↗</a>{{ with .action }}<a href="{{ . }}">Booking or operator ↗</a>{{ end }}</div></div>
+              <div class="inline-links"><a href="{{ .url }}">{{ .sourceName }}{{ if .original }} · <span lang="{{ .lang }}">{{ .original }}</span>{{ end }} ↗</a>{{ with .action }}<a href="{{ . }}">Booking or operator ↗</a>{{ end }}</div></div>
             </details>
           </div>
           {{ end }}

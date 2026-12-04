@@ -1,0 +1,53 @@
+[
+  {
+    "title": "City streets, forest trails and a waterfall",
+    "route": "Chongqing → Zhangjiajie → Furong",
+    "why": "Our first pick for Leslie. You can have tea in an old Chongqing neighborhood, walk beneath the pillars and sleep beside a waterfall, with trains connecting the three destinations.",
+    "tradeoff": "You still need road transfers between stations, park gates and the old town.",
+    "target": "itinerary",
+    "action": "See the rail connections",
+    "photo": "furong-morning",
+    "refs": [
+      "rail",
+      "furong"
+    ]
+  },
+  {
+    "title": "A city break built around the table",
+    "route": "Qixinggang & Huangjueping · Chongqing",
+    "why": "Choose this if you would rather linger over tea and douhua rice than change hotels. Walk the park loop and save a separate outing for the painted streets and Jiaotong Teahouse.",
+    "tradeoff": "The two neighborhoods are separate. Travel across town between walks.",
+    "target": "chongqing",
+    "action": "Open the city walk",
+    "photo": "teahouse",
+    "refs": [
+      "walk",
+      "art"
+    ]
+  },
+  {
+    "title": "A journey into the gorge",
+    "route": "Rongmei → Pingshan Canyon → Enshi",
+    "why": "Choose this if walking down into a canyon and crossing it by boat is the experience you want most. Staying in Rongmei gives you a nearby base before continuing to Enshi.",
+    "tradeoff": "Confirm the open route and both pickups. Coming from Furong adds a mountain-road transfer.",
+    "target": "pingshan",
+    "action": "Read the canyon guide",
+    "photo": "pingshan-water",
+    "refs": [
+      "canyon"
+    ]
+  },
+  {
+    "title": "Desert dunes and painted caves",
+    "route": "Dunhuang · Gansu",
+    "why": "Choose this as a separate Silk Road journey if cave art and desert landscapes are your priorities. Pair Mingsha Mountain and Crescent Lake with a reserved Mogao visit.",
+    "tradeoff": "Plan transport to northwestern Gansu separately from the Chongqing and Hunan rail route.",
+    "target": "dunhuang",
+    "action": "Read the Dunhuang guide",
+    "photo": "dunhuang",
+    "refs": [
+      "dunes",
+      "caves"
+    ]
+  }
+]

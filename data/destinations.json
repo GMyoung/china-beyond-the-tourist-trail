@@ -10,7 +10,10 @@
     "title": "Tea and a hilltop walk in old Chongqing",
     "mapName": "重庆七星岗地铁站",
     "start": "Qixinggang metro station",
-    "transport": "pipa"
+    "transport": "pipa",
+    "sources": [
+      "walk"
+    ]
   },
   {
     "id": "zhangjiajie",
@@ -18,7 +21,7 @@
     "theme": "Mountain trails",
     "photo": "yuanjiajie",
     "gallery": "zhangjiajie",
-    "intro": "Look across the sandstone pillars from Yuanjiajie or follow Golden Whip Stream beneath the cliffs.",
+    "intro": "Take the valley path beside Golden Whip Stream or head up to the sandstone pillars. Choose the walk according to visibility and the trails open that day.",
     "notes": [
       "Base yourself near Wulingyuan if the forest park is your focus. On a clear day, take the park shuttle toward Tianzi Mountain for open views. When cloud settles over the ridges, try a walk along the stream.",
       "Yangjiajie has steep paths and rock walls. Ask which trails are open and check the last downhill shuttle before setting out."
@@ -26,7 +29,10 @@
     "title": "Choose your trail in Zhangjiajie",
     "mapName": "张家界武陵源标志门",
     "start": "Wulingyuan east entrance",
-    "transport": "park"
+    "transport": "park",
+    "sources": [
+      "park"
+    ]
   },
   {
     "id": "furong",
@@ -42,7 +48,10 @@
     "title": "See Furong from below the falls",
     "mapName": "湘西永顺芙蓉镇景区",
     "start": "Furong Ancient Town",
-    "transport": "rail-furong"
+    "transport": "rail-furong",
+    "sources": [
+      "furong"
+    ]
   },
   {
     "id": "hefeng",
@@ -50,7 +59,7 @@
     "theme": "Small-town life",
     "photo": "hefeng",
     "gallery": "hubei",
-    "intro": "In Rongmei, roads follow the valley and an evening can revolve around a bowl of noodles or a plate of cured pork.",
+    "intro": "Rongmei is a useful place to sleep before a canyon visit. Leave an evening free for supper in town and ask your host where they would eat.",
     "notes": [
       "Ask your host which market or noodle shop they visit. Rongmei makes a convenient base for Pingshan Canyon, especially if you want to check conditions before setting out.",
       "If you are coming from Furong, agree on the route, pickup point and price with a driver before booking your stay."
@@ -58,7 +67,10 @@
     "title": "Spend an evening in Rongmei",
     "mapName": "鹤峰县容美镇",
     "start": "Rongmei county seat",
-    "transport": "furong-hefeng"
+    "transport": "furong-hefeng",
+    "sources": [
+      "canyon"
+    ]
   },
   {
     "id": "pingshan",
@@ -74,7 +86,10 @@
     "title": "Walk and float through Pingshan Canyon",
     "mapName": "鹤峰屏山旅游景区游客中心",
     "start": "Pingshan visitor center",
-    "transport": "canyon"
+    "transport": "canyon",
+    "sources": [
+      "canyon"
+    ]
   },
   {
     "id": "dunhuang",
@@ -90,6 +105,10 @@
     "title": "Follow the Silk Road to Dunhuang",
     "mapName": "敦煌鸣沙山月牙泉",
     "start": "Mingsha Mountain and Crescent Lake",
-    "transport": "dunhuang"
+    "transport": "dunhuang",
+    "sources": [
+      "dunes",
+      "caves"
+    ]
   }
 ]

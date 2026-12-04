@@ -1,7 +1,7 @@
 <section class="blog section gems" id="hidden-gems" aria-labelledby="gems-title">
   {{ partial "chapter.html" (dict "id" "gems-title" "title" "Hidden gems") }}
   <div class="container feed-body">
-    <p class="feed-lede">Neighborhood favorites, quieter trails and a few popular spots worth the effort. The notes tell you what kind of crowd to expect.</p>
+    <p class="feed-lede">These are the places we would linger. Each original below explains the walk, landscape or local experience that put it on the list.</p>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-2 g-4">
     {{ range hugo.Data.gems }}
       {{ $place := index (where hugo.Data.map "id" .id) 0 }}
@@ -21,7 +21,8 @@
             <p>{{ .body }}</p>
             <p class="gem-why">{{ .why }}</p>
             {{ if .time }}<p class="visit-note">{{ .time }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a></p>{{ end }}
-            <div class="inline-links mt-auto"><a href="{{ partial "amap.html" $place.zh }}">AMap ↗<span class="visually-hidden"> for {{ .name }}</span></a><a href="{{ .source }}">Read more ↗<span class="visually-hidden"> about {{ .name }}</span></a></div>
+            {{ partial "source-note.html" .reference }}
+            <div class="inline-links mt-auto"><a href="{{ partial "amap.html" $place.zh }}">AMap ↗<span class="visually-hidden"> for {{ .name }}</span></a></div>
           </div>
         </article>
       </div>
