@@ -1,7 +1,9 @@
 {{ with index hugo.Data.sources . }}
 <div class="source-note">
   <a href="{{ .url }}">{{ .publisher }} <span aria-hidden="true">↗</span></a>
+  {{ with .english }}<span class="translated-title">{{ . }}</span>{{ end }}
   <cite lang="{{ .lang }}">{{ .original }}</cite>
   <p>{{ .note }}</p>
+  {{ if and .english (not (in .url "bilibili.com")) }}{{ partial "translate-page.html" .url }}{{ end }}
 </div>
 {{ end }}

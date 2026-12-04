@@ -1,0 +1,5 @@
+{{ $photo := index hugo.Data.photos .photo }}
+<figure class="landscape-break">
+  <img src="{{ $photo.path | relURL }}" alt="{{ $photo.caption }}" loading="lazy" decoding="async">
+  <figcaption><span lang="zh-Hans">{{ .original }}</span><a href="{{ $photo.source }}">{{ .place }} · {{ $photo.author }} ↗</a></figcaption>
+</figure>

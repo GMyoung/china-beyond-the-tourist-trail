@@ -220,19 +220,6 @@ progress { height: 9px; width: 100%; max-width: 280px; accent-color: var(--emera
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
-    .trip-overview .overview-card, .gems .blog-card {
-      animation: travel-reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 78%;
-    }
-    @keyframes travel-reveal {
-      from { opacity: .72; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  }
-}
 /* The chapter bar sticks only while its own section is in view. */
 :root { --header-height: 72px; --chapter-height: 48px; }
 html { scroll-padding-top: calc(var(--header-height) + var(--chapter-height) + .75rem); }
@@ -354,6 +341,54 @@ main > section { padding-block: 0 !important; }
   .trip-copy { padding: 1.2rem; }
   .guide-dialog { max-height: calc(100dvh - 2rem); }
 }
+/* Light paper textures in the margins keep the reading column quiet. */
+main > section {
+  --weave: #0f34600b;
+  --chapter-paper: #f9fafb;
+  background-color: var(--chapter-paper);
+  background-image: linear-gradient(90deg, transparent, var(--chapter-paper) 22%, var(--chapter-paper) 78%, transparent),
+    repeating-linear-gradient(45deg, transparent 0 14px, var(--weave) 14px 15px, transparent 15px 29px),
+    repeating-linear-gradient(-45deg, transparent 0 14px, var(--weave) 14px 15px, transparent 15px 29px);
+}
+#apps, #checklist { --chapter-paper: #eef8f3; --weave: #04785715; }
+#itinerary, #local-guides { --chapter-paper: #f2f5f8; }
+#business, #essentials { --chapter-paper: #fcfbf7; --weave: #b2812717; }
+#trip-picks { --chapter-paper: #16213e; --weave: #d6b96e25; }
+.feed-body { position: relative; }
+.feed-body::after { content: ""; display: block; width: 3.8rem; height: .45rem; margin: 1.6rem auto 0; border-block: 1px solid #bc9f64; background: linear-gradient(45deg, transparent 45%, #bc9f64 45% 55%, transparent 55%) center / .45rem .45rem no-repeat; }
+.business-notes::after { grid-column: 1 / -1; }
+.translated-title { display: block; margin-top: .38rem; font-weight: 600; color: var(--ink); }
+a.translation-link { display: inline-block; margin-block: .4rem .1rem; font-size: .8rem; font-weight: 550; }
+.guide-link .translation-link { display: block; width: fit-content; }
+.landscape-break { position: relative; isolation: isolate; overflow: hidden; margin: 0; height: clamp(175px, 24vw, 345px); background: #16213e; color: white; }
+.landscape-break img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.landscape-break::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #16213e8c, transparent 66%), linear-gradient(0deg, #16213eab, transparent 48%); }
+.landscape-break figcaption { position: absolute; z-index: 1; left: max(1.6rem, calc((100vw - 950px) / 2)); bottom: 1.25rem; border-left: 1px solid #dbc38c; padding-left: .9rem; text-shadow: 0 1px 6px #16213e; }
+.landscape-break figcaption span { display: block; font: 1.6rem/1.35 Georgia, serif; letter-spacing: .14em; }
+.landscape-break figcaption a { color: white; font-size: .84rem; }
+@keyframes arrive-photo { from { transform: scale(1.045); opacity: .84; } to { transform: scale(1); opacity: 1; } }
+@keyframes draw-rule { from { transform: scaleX(.38); } to { transform: scaleX(1); } }
+@keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .chapter-inner::after { transform-origin: left center; }
+  @supports (animation-timeline: view()) {
+    .landscape-break img, .story-cover .story-photo img, .trip-spread > img {
+      animation: arrive-photo linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .chapter-inner::after { animation: draw-rule linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .site-header::after { content: ""; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: #bfa267; transform-origin: left; animation: reading-progress linear both; animation-timeline: scroll(root); pointer-events: none; }
+  }
+  @supports not (animation-timeline: view()) {
+    .motion-arrived.landscape-break img, .motion-arrived.story-cover img, .motion-arrived.trip-spread > img { animation: arrive-photo 260ms cubic-bezier(.23,1,.32,1); }
+    .motion-arrived.chapter-inner::after { animation: draw-rule 220ms cubic-bezier(.23,1,.32,1); }
+  }
+}
+@media (max-width: 575px) {
+  .landscape-break figcaption { left: 1.15rem; bottom: .9rem; }
+  .landscape-break figcaption span { font-size: 1.25rem; }
+}
 @media print {
   .hero-bg::after, .chapter-flower, .trip-spread > img { display: none; }
   .trip-picks, .picks-intro h3, .picks-intro p { background: white; color: black; }
@@ -362,6 +397,8 @@ main > section { padding-block: 0 !important; }
   .story-post[hidden] { display: block !important; }
   .story-cover { display: none; }
   .feed-body { padding-block: .7rem; }
+  main > section { background-image: none; }
+  .landscape-break, .feed-body::after { display: none; }
   @page { margin: 14mm; }
   html, body { background: white !important; color: black !important; font-size: 10pt; }
   .container { max-width: none !important; padding-inline: 0; }

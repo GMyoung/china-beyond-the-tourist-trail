@@ -18,7 +18,7 @@
             <details class="connection-card" {{ if eq $i 0 }}open{{ end }}>
               <summary><small>{{ .mode }}</small><strong>{{ .title }}</strong></summary>
               <div class="connection-copy"><p>{{ .detail }}</p>{{ with .time }}<p class="source-time">{{ . }}</p>{{ end }}
-              <div class="inline-links"><a href="{{ .url }}">{{ .sourceName }}{{ if .original }} · <span lang="{{ .lang }}">{{ .original }}</span>{{ end }} ↗</a>{{ with .action }}<a href="{{ . }}">Booking or operator ↗</a>{{ end }}</div></div>
+              <div class="inline-links"><a href="{{ .url }}">{{ .sourceName }}{{ with .english }} · {{ . }}{{ end }}{{ if .original }} · <span lang="{{ .lang }}">{{ .original }}</span>{{ end }} ↗</a>{{ if .english }}{{ partial "translate-page.html" .url }}{{ end }}{{ with .action }}<a href="{{ . }}">Booking or operator ↗</a>{{ end }}</div></div>
             </details>
           </div>
           {{ end }}

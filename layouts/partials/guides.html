@@ -1,13 +1,14 @@
 <section class="section guides" id="local-guides" aria-labelledby="guides-title">
   {{ partial "chapter.html" (dict "id" "guides-title" "title" "Local guides") }}
   <div class="container feed-body">
-    <p class="feed-lede">Harvey’s guide for Leslie was drafted with ChatGPT. The English summaries, route pairings and practical suggestions are editorial. The links lead to the original travelers’ accounts and official guidance.</p>
+    <p class="feed-lede">Harvey’s guide for Leslie was drafted with ChatGPT. The English summaries, route pairings and practical suggestions are editorial. Each Chinese source has an English title and summary here. Translation links open Google Translate for page text where available. Video and podcast entries have English viewing or listening notes.</p>
     <div class="row row-cols-1 row-cols-md-2 g-4">
       {{ range hugo.Data.guides }}
       <div class="col"><article class="guide-group h-100">
         <h3>{{ .platform }}</h3>
+        {{ $platform := .platform }}
         {{ range .links }}
-        <div class="guide-link"><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a>{{ with .original }}<span lang="zh-Hans" class="original">{{ . }}</span>{{ end }}<p>{{ .summary }}</p>{{ with .mirror }}<a href="{{ . }}">Read the public copy on SMZDM ↗</a>{{ end }}</div>
+        <div class="guide-link"><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a>{{ with .original }}<span lang="zh-Hans" class="original">{{ . }}</span>{{ end }}<p>{{ .summary }}</p>{{ with .mirror }}<a href="{{ . }}">Read the public copy on SMZDM ↗</a>{{ end }}{{ if and .original (ne $platform "Bilibili") }}{{ partial "translate-page.html" (.mirror | default .url) }}{{ end }}</div>
         {{ end }}
       </article></div>
       {{ end }}

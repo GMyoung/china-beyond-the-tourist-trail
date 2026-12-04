@@ -27,8 +27,8 @@ function openTransport(id) {
   document.querySelector("#transport-description").textContent = info.detail;
   const original = document.querySelector("#transport-original");
   original.hidden = !info.original;
-  original.textContent = info.original ?? "";
-  original.lang = info.lang ?? "en";
+  original.textContent = [info.english, info.original].filter(Boolean).join(" · ");
+  original.lang = "en";
   const source = document.querySelector("#transport-source");
   source.href = info.url;
   source.textContent = (info.sourceName ?? "Source") + " ↗";
@@ -336,4 +336,18 @@ if ("IntersectionObserver" in window && stories.length > 2) {
     if (moreStories.hidden) observer.disconnect();
   }, { rootMargin: "0px 0px 300px 0px" });
   observer.observe(moreStories);
+}
+
+// Earlier Safari releases can reveal a photograph without a scroll timeline.
+if (!CSS.supports("animation-timeline", "view()") && "IntersectionObserver" in window) {
+  const revealOnce = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("motion-arrived");
+      revealOnce.unobserve(entry.target);
+    }
+  }, { threshold: 0.1 });
+  for (const element of document.querySelectorAll(".landscape-break, .story-cover, .trip-spread, .chapter-inner")) {
+    revealOnce.observe(element);
+  }
 }

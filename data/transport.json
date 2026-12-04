@@ -8,7 +8,8 @@
     "time": "Fastest published journey: 2 hr 2 min at the line’s launch. Check 12306 for your date.",
     "sourceName": "National Railway Administration",
     "original": "渝厦高铁重庆东至黔江段开通运营",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "The Chongqing East–Qianjiang section of the Chongqing–Xiamen high-speed railway opens"
   },
   "rail-furong": {
     "title": "Zhangjiajie West → Furongzhen",
@@ -19,7 +20,8 @@
     "time": "About 40 minutes on the train in Hunan’s August 2026 report.",
     "sourceName": "Hunan provincial report",
     "original": "一峰引领群峰秀——“大张家界”之“核”何以带动全域",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "How Zhangjiajie’s tourism hub connects the wider region"
   },
   "furong-hefeng": {
     "title": "Furong Ancient Town → Rongmei, Hefeng",
@@ -37,7 +39,8 @@
     "time": "Operator’s driving estimates: about 20 minutes from Rongmei to the canyon and about 2½ hours between the canyon and Enshi railway station.",
     "sourceName": "Pingshan Canyon operator",
     "original": "常见问题",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "Frequently asked questions"
   },
   "park": {
     "title": "Zhangjiajie West → Wulingyuan and park gates",
@@ -55,7 +58,8 @@
     "url": "https://post.smzdm.com/p/axkwwkq3/",
     "sourceName": "旺旺小仙贝 · RedNote, via SMZDM",
     "original": "重庆渝中老城半日游：七星岗民国历史与慢生活Citywalk攻略",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "A half-day in old Yuzhong: history and slow living around Qixinggang"
   },
   "huangge": {
     "title": "Huangge trail and Huangjueya",
@@ -64,7 +68,8 @@
     "url": "https://www.insidentally.com/articles/000023/",
     "sourceName": "insidentally · Photo journal",
     "original": "黄桷垭老街与黄葛古道",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "Huangjueya Old Street and the Huangge Ancient Trail"
   },
   "laojun": {
     "title": "Laojundong Taoist Temple",
@@ -73,7 +78,8 @@
     "url": "https://www.zhihu.com/tardis/bd/ans/704080235",
     "sourceName": "Zhihu · Chongqing walking notes",
     "original": "重庆有哪些可以安静呆一下午的地方？",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "Where in Chongqing can you spend a quiet afternoon?"
   },
   "huangjueping": {
     "title": "Huangjueping street art",
@@ -82,7 +88,8 @@
     "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/",
     "sourceName": "阿星探店 · Bilibili",
     "original": "重庆涂鸦一条街，麻辣豆花饭老店，豌豆蹄花汤，阿星逛交通老茶馆",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "Chongqing’s Graffiti Street, douhua rice and pig’s trotter soup, with A Xing at Jiaotong Teahouse"
   },
   "teahouse": {
     "title": "Jiaotong Teahouse",
@@ -91,7 +98,8 @@
     "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/",
     "sourceName": "阿星探店 · Bilibili",
     "original": "重庆涂鸦一条街，麻辣豆花饭老店，豌豆蹄花汤，阿星逛交通老茶馆",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "Chongqing’s Graffiti Street, douhua rice and pig’s trotter soup, with A Xing at Jiaotong Teahouse"
   },
   "yangjiajie": {
     "title": "Yangjiajie, Zhangjiajie National Forest Park",
@@ -109,6 +117,7 @@
     "url": "https://www.dha.ac.cn/",
     "sourceName": "Dunhuang Academy",
     "original": "敦煌研究院",
-    "lang": "zh-Hans"
+    "lang": "zh-Hans",
+    "english": "Dunhuang Academy"
   }
 }

@@ -20,6 +20,7 @@
   <div class="container feed-body">{{ partial "destination-post.html" (index hugo.Data.destinations 0) }}</div>
 </section>
 {{ partial "apps.html" . }}
+{{ partial "landscape-break.html" (dict "photo" "golden-whip" "place" "Golden Whip Stream, Zhangjiajie" "original" "金鞭溪") }}
 <section id="destinations" class="feed-section" aria-labelledby="destination-title">
   {{ partial "chapter.html" (dict "id" "destination-title" "title" "Destination stories") }}
   <div class="container feed-body">
@@ -28,10 +29,12 @@
   </div>
 </section>
 {{ partial "gems.html" . }}
+{{ partial "landscape-break.html" (dict "photo" "furong" "place" "Furong Ancient Town, Hunan" "original" "芙蓉镇") }}
 {{ partial "itinerary.html" . }}
 {{ partial "essentials.html" . }}
 {{ partial "checklist.html" . }}
 {{ partial "guides.html" . }}
 {{ partial "business.html" . }}
+{{ partial "landscape-break.html" (dict "photo" "dunhuang" "place" "Dunhuang, Gansu" "original" "敦煌") }}
 {{ partial "trip-picks.html" . }}
 {{ end }}
