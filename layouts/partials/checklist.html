@@ -9,7 +9,7 @@
         <p id="storage-status" class="mt-2 mb-0 small" role="status"></p>
       </div>
       <div class="col-lg-8">
-        <details class="reference-fold checklist-items"><summary>16 items</summary><div class="check-items">
+        <details class="reference-fold checklist-items"><summary>Preparation items</summary><div class="check-items">
         {{ range $group, $entry := hugo.Data.checklist }}
           <fieldset><legend>{{ index $entry 0 }}</legend>
             {{ range $number, $text := index $entry 1 }}

@@ -266,9 +266,18 @@ document.addEventListener("click", event => {
   }
 });
 
+const checklistItems = document.querySelector(".checklist-items");
+function revealLinkedChecklist() {
+  if (location.hash === "#checklist") checklistItems.open = true;
+}
+revealLinkedChecklist();
+window.addEventListener("hashchange", revealLinkedChecklist);
+
 const navigation = document.querySelector("#navigation");
-navigation.addEventListener("click", event => {
-  if (event.target.closest(".nav-link") && navigation.classList.contains("show")) {
+document.querySelector(".site-header").addEventListener("click", event => {
+  const link = event.target.closest(".nav-link");
+  if (link?.hash === "#checklist") checklistItems.open = true;
+  if (link && navigation.classList.contains("show")) {
     bootstrap.Collapse.getOrCreateInstance(navigation, { toggle: false }).hide();
   }
 });
