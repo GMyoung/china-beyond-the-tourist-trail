@@ -5,7 +5,7 @@
     {{ range hugo.Data.gems }}
       {{ $place := index (where hugo.Data.map "id" .id) 0 }}
       <div class="col">
-        <article class="blog-card card h-100">
+        <article class="blog-card card card-hover h-100">
           <div class="card-img position-relative">
             {{ if index hugo.Data.photos .id }}
               {{ partial "photo.html" (dict "id" .id "gallery" .id "class" "gem-photo" "label" true) }}

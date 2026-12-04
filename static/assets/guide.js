@@ -4,6 +4,7 @@ const { places, transport, photos } = JSON.parse(document.querySelector("#guide-
 const byId = new Map(places.map(place => [place.id, place]));
 const transportDialog = document.querySelector("#transport-dialog");
 const galleryDialog = document.querySelector("#gallery-dialog");
+const shareDialog = document.querySelector("#share-dialog");
 const gallery = {
   chongqing: ["chongqing", "pipa", "huangge", "huangjueya", "laojun", "huangjueping", "teahouse"],
   zhangjiajie: ["zhangjiajie", "yuanjiajie", "golden-whip", "yangjiajie"],
@@ -53,11 +54,22 @@ galleryDialog.addEventListener("keydown", event => {
     movePhoto(event.key === "ArrowLeft" ? -1 : 1);
   }
 });
-for (const dialog of [transportDialog, galleryDialog]) {
+for (const dialog of [transportDialog, galleryDialog, shareDialog]) {
   dialog.addEventListener("click", event => {
     if (event.target === dialog) dialog.close();
   });
 }
+
+document.querySelector("[data-share]").addEventListener("click", async () => {
+  const link = document.querySelector("#share-url");
+  try {
+    await navigator.clipboard.writeText(link.value);
+    document.querySelector("#share-status").textContent = "Guide link copied.";
+  } catch {
+    shareDialog.showModal();
+    link.select();
+  }
+});
 
 const checks = [...document.querySelectorAll("[data-check]")];
 const checkKey = "china-beyond-the-tourist-trail.checklist.v1";

@@ -17,4 +17,12 @@
     <a id="gallery-credit" class="gallery-credit">Photo source and license ↗</a>
   </div>
 </dialog>
+<dialog id="share-dialog" class="guide-dialog" aria-labelledby="share-title">
+  <div class="dialog-inner">
+    <form method="dialog"><button class="close-dialog" aria-label="Close share link">×</button></form>
+    <h2 id="share-title">Share the guide</h2>
+    <label for="share-url">Copy this link to send to a friend.</label>
+    <input id="share-url" type="url" class="form-control mt-2" readonly value="{{ .Permalink }}">
+  </div>
+</dialog>
 <script type="application/json" id="guide-data">{{ dict "places" hugo.Data.map "transport" hugo.Data.transport "photos" hugo.Data.photos | jsonify | safeJS }}</script>

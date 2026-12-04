@@ -1,22 +1,24 @@
 {{ define "main" }}
-<!-- iWriter banner and card grid adapted as a destination-led travel guide. -->
-<section class="banner section" id="overview" aria-labelledby="hero-title">
-  {{ with index hugo.Data.photos "chongqing" }}
+<!-- Cover structure adapted from siyuan-yuan/suzhou, index.html at ea730fd (MIT). -->
+<header class="hero-bg banner" id="overview" aria-labelledby="hero-title">
+  {{ with index hugo.Data.photos "zhangjiajie" }}
   <img class="hero-photo" src="{{ .path | relURL }}" alt="{{ .caption }}" fetchpriority="high" decoding="async">
   {{ end }}
   <div class="hero-shade"></div>
-  <div class="container">
-    <div class="row align-items-end">
-      <div class="col-12 col-lg-9 col-xl-8">
-        <p class="eyebrow">A first-timer’s field guide to China</p>
-        <h1 id="hero-title" class="display-2 mb-3">China Beyond<br class="d-none d-sm-inline"> the Tourist Trail</h1>
-        <p class="hero-subtitle">{{ site.Params.description }}</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#itinerary">Explore the itinerary <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#essentials">Before you go <span aria-hidden="true">↗</span></a></div>
-      </div>
+  <div class="container text-center position-relative">
+    <p class="eyebrow">A first-timer’s field guide to China</p>
+    <h1 id="hero-title" class="display-2 mb-3 text-shadow">China Beyond<br> the Tourist Trail</h1>
+    <p class="hero-subtitle">{{ site.Params.description }}</p>
+    <div class="route-tags d-flex flex-wrap justify-content-center">
+      <button type="button" data-map-jump="city">Chongqing</button>
+      <button type="button" data-map-jump="park">Zhangjiajie</button>
+      <button type="button" data-map-jump="hubei">Hefeng &amp; Enshi</button>
     </div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#itinerary">Explore the itinerary <span aria-hidden="true">↓</span></a><button class="hero-secondary" type="button" data-share>Copy guide link <span aria-hidden="true">↗</span></button></div>
+    <p id="share-status" class="share-status" role="status"></p>
   </div>
-  <p class="hero-caption">Chongqing · The Jialing River after dark</p>
-</section>
+  <p class="hero-caption">Zhangjiajie · Pillars below Tianzi Mountain</p>
+</header>
 
 <section class="trip-overview" aria-labelledby="overview-title">
   <div class="container">
@@ -27,7 +29,7 @@
     <div class="row row-cols-1 row-cols-md-3 g-3">
       {{ range slice (dict "photo" "teahouse" "gallery" "chongqing" "name" "Chongqing" "note" "Hilltop neighborhoods & tea") (dict "photo" "zhangjiajie" "gallery" "zhangjiajie" "name" "Zhangjiajie" "note" "Sandstone pillars & forest trails") (dict "photo" "furong" "gallery" "furong" "name" "Furong Ancient Town" "note" "A village above the falls") }}
       <div class="col">
-        <article class="overview-card">
+        <article class="overview-card card-hover">
           {{ partial "photo.html" (dict "id" .photo "gallery" .gallery "class" "overview-photo" "label" true) }}
           <div class="overview-card-copy"><h3>{{ .name }}</h3><p>{{ .note }}</p></div>
         </article>

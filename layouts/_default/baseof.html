@@ -1,4 +1,4 @@
-<!-- Adapted from iWriter Hugo by Statichunt. MIT license included. -->
+<!-- Guide layout uses the Suzhou two-day travel guide cover and timeline. See template credits. -->
 <!doctype html>
 <html lang="{{ site.Language.Locale | default "en" }}">
 <head>
@@ -11,10 +11,15 @@
   <meta property="og:description" content="{{ site.Params.description }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:image" content="{{ "media/chongqing.webp" | absURL }}">
+  <meta property="og:image" content="{{ "media/zhangjiajie-share.jpg" | absURL }}">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Sandstone pillars seen from Tianzi Mountain, Zhangjiajie">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "assets/favicon.svg" | relURL }}" type="image/svg+xml">
-  <link rel="preload" href="{{ "media/chongqing.webp" | relURL }}" as="image">
+  <link rel="preload" href="{{ "media/zhangjiajie.webp" | relURL }}" as="image">
   <link rel="stylesheet" href="{{ "vendor/bootstrap.min.css" | relURL }}">
   <link rel="stylesheet" href="{{ "vendor/leaflet.css" | relURL }}">
   <link rel="stylesheet" href="{{ "assets/guide.css" | relURL }}">

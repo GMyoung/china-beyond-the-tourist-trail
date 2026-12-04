@@ -15,9 +15,13 @@
         <div data-itinerary="{{ $id }}" {{ if eq $id "relaxed" }}hidden{{ end }}>
           {{ if eq $id "relaxed" }}<p class="route-intro">Three nights in Chongqing, more time in Zhangjiajie and an optional Furong day trip. This route skips Hefeng and Enshi.</p>
           {{ else }}<p class="route-intro">Two rail legs and two road transfers. Confirm the Furong–Hefeng driver and canyon entry before you book nonrefundable stays.</p>{{ end }}
+          <!-- The day timeline follows siyuan-yuan/suzhou’s left rule and dot structure. -->
+          <div class="trip-timeline">
           {{ range index hugo.Data.days $id }}
           {{ $photos := dict "chongqing" "chongqing" "pipa" "chongqing" "laojun" "chongqing" "teahouse" "chongqing" "golden-whip" "zhangjiajie" "yangjiajie" "zhangjiajie" "zhangjiajie" "zhangjiajie" "furong" "furong" "furong-morning" "furong" "hefeng" "hubei" "pingshan" "hubei" }}
-          <details class="day" {{ if eq .day 1 }}open{{ end }}>
+          <div class="timeline-stop">
+            <span class="timeline-dot" aria-hidden="true"></span>
+          <details class="day card-hover" {{ if eq .day 1 }}open{{ end }}>
             <summary><span class="day-index">Day {{ .day }}</span><span><strong>{{ .destination }}</strong><small>{{ .title }}</small></span><span class="expand-icon" aria-hidden="true"></span></summary>
             <div class="day-content">
               {{ partial "photo.html" (dict "id" .photo "gallery" (index $photos .photo) "class" "day-photo" "label" true) }}
@@ -26,7 +30,9 @@
               <button type="button" class="text-button" data-transport="{{ .transport }}">Transport details <span aria-hidden="true">↗</span></button>
             </div>
           </details>
+          </div>
           {{ end }}
+          </div>
         </div>
         {{ end }}
       </div>
