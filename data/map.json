@@ -1,0 +1,222 @@
+[
+  {
+    "id": "chongqing",
+    "name": "Chongqing",
+    "zh": "重庆",
+    "lat": 29.563,
+    "lng": 106.552,
+    "transport": "rail-cq",
+    "route": "both",
+    "order": 1
+  },
+  {
+    "id": "wulingyuan",
+    "name": "Zhangjiajie · Wulingyuan",
+    "zh": "武陵源景区",
+    "lat": 29.347,
+    "lng": 110.548,
+    "transport": "park",
+    "route": "both",
+    "order": 2
+  },
+  {
+    "id": "furong",
+    "name": "Furong Ancient Town",
+    "zh": "湘西永顺芙蓉镇景区",
+    "lat": 28.7431,
+    "lng": 109.9462,
+    "transport": "rail-furong",
+    "route": "both",
+    "order": 3
+  },
+  {
+    "id": "hefeng",
+    "name": "Rongmei · Hefeng",
+    "zh": "鹤峰县容美镇",
+    "lat": 29.889,
+    "lng": 110.03,
+    "transport": "furong-hefeng",
+    "route": "full",
+    "order": 4
+  },
+  {
+    "id": "pingshan",
+    "name": "Pingshan Canyon",
+    "zh": "鹤峰屏山旅游景区",
+    "lat": 29.95,
+    "lng": 110.05,
+    "transport": "canyon",
+    "route": "full",
+    "order": 5
+  },
+  {
+    "id": "enshi",
+    "name": "Enshi city",
+    "zh": "恩施市",
+    "lat": 30.295,
+    "lng": 109.482,
+    "transport": "canyon",
+    "route": "full",
+    "order": 6
+  },
+  {
+    "id": "dunhuang",
+    "name": "Dunhuang · Mingsha Mountain",
+    "zh": "敦煌鸣沙山月牙泉",
+    "lat": 40.088,
+    "lng": 94.6701,
+    "transport": "dunhuang",
+    "route": "silk",
+    "order": 1
+  },
+  {
+    "id": "pipa",
+    "name": "Pipa Mountain Park",
+    "zh": "重庆枇杷山公园",
+    "lat": 29.55667,
+    "lng": 106.55417,
+    "transport": "pipa",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "huangge",
+    "name": "Huangge Ancient Trail",
+    "zh": "重庆黄葛古道",
+    "lat": 29.5507,
+    "lng": 106.5892,
+    "transport": "huangge",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "laojun",
+    "name": "Laojundong Taoist Temple",
+    "zh": "重庆老君洞",
+    "lat": 29.545,
+    "lng": 106.597,
+    "transport": "laojun",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "huangjueya",
+    "name": "Huangjueya Old Street",
+    "zh": "重庆黄桷垭老街",
+    "lat": 29.541,
+    "lng": 106.606,
+    "transport": "huangge",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "huangjueping",
+    "name": "Huangjueping",
+    "zh": "重庆黄桷坪涂鸦一条街",
+    "lat": 29.4955,
+    "lng": 106.535,
+    "transport": "huangjueping",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "teahouse",
+    "name": "Jiaotong Teahouse",
+    "zh": "重庆交通茶馆",
+    "lat": 29.4924,
+    "lng": 106.5356,
+    "transport": "teahouse",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "golden-whip",
+    "name": "Golden Whip Stream",
+    "zh": "张家界金鞭溪",
+    "lat": 29.3263,
+    "lng": 110.4613,
+    "transport": "park",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "yuanjiajie",
+    "name": "Yuanjiajie",
+    "zh": "张家界袁家界",
+    "lat": 29.3473,
+    "lng": 110.4291,
+    "transport": "park",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "yangjiajie",
+    "name": "Yangjiajie",
+    "zh": "张家界杨家界",
+    "lat": 29.348,
+    "lng": 110.407,
+    "transport": "yangjiajie",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "tianzi",
+    "name": "Tianzi Mountain",
+    "zh": "张家界天子山",
+    "lat": 29.382,
+    "lng": 110.438,
+    "transport": "park",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "mogao",
+    "name": "Mogao Caves",
+    "zh": "敦煌莫高窟",
+    "lat": 40.037,
+    "lng": 94.804,
+    "transport": "dunhuang",
+    "route": "silk",
+    "order": 0
+  },
+  {
+    "id": "silk-city",
+    "name": "Dunhuang Silk Road Heritage City",
+    "zh": "敦煌丝路遗产城",
+    "lat": 40.068,
+    "lng": 94.452,
+    "transport": "dunhuang",
+    "route": "silk",
+    "order": 0
+  },
+  {
+    "id": "cqeast",
+    "name": "Chongqing East railway station",
+    "zh": "重庆东站",
+    "lat": 29.474,
+    "lng": 106.664,
+    "transport": "rail-cq",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "zjjwest",
+    "name": "Zhangjiajie West railway station",
+    "zh": "张家界西站",
+    "lat": 29.1425,
+    "lng": 110.413,
+    "transport": "rail-cq",
+    "route": "both",
+    "order": 0
+  },
+  {
+    "id": "furong-station",
+    "name": "Furongzhen railway station",
+    "zh": "芙蓉镇站",
+    "lat": 28.77314,
+    "lng": 109.98273,
+    "transport": "rail-furong",
+    "route": "both",
+    "order": 0
+  }
+]

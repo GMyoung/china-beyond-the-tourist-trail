@@ -1,0 +1,51 @@
+<section class="section essentials" id="essentials" aria-labelledby="essentials-title">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">Before you go</p><h2 id="essentials-title">Travel essentials.</h2><p>Set up payments and maps before you land. Keep the official entry links and a few offline backups handy.</p></div>
+    <div class="row row-cols-1 row-cols-lg-2 g-4 essentials-grid">
+      <div class="col"><article class="advice h-100">
+        <h3>Visas, transit & arrival cards</h3>
+        <p>Check the rules for your passport nationality, passport type, travel dates and route. Compare regular visa requirements, bilateral exemptions and the NIA’s unilateral visa waiver list. Confirm the required passport validity with the Chinese embassy or consulate that serves you.</p>
+        <p>The NIA’s December 2026 FAQ gives eligible ordinary passport holders up to 30 days under the unilateral waiver. The separate 240-hour transit scheme requires confirmed onward travel to a third country or region via designated ports. The NIA lists Chongqing, Hunan and Hubei as permitted stay areas. Enshi city is an in-country endpoint. Travelers using the transit scheme should book onward travel from a listed exit port and check every connection and overnight stop.</p>
+        <p>Check whether you must fill in an arrival card. The official online form is free. Paper cards and airport completion options are available where applicable.</p>
+        <div class="inline-links"><a href="https://consular.mfa.gov.cn/VISA/">Chinese visa portal ↗</a><a href="https://www.nia.gov.cn/n741440/n741577/c1829939/content.html">Visa waiver FAQ ↗</a><a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">NIA transit rules ↗</a><a href="https://en.nia.gov.cn/n147418/n147463/c183412/part/194194.png">Eligible ports and areas ↗</a><a href="https://s.nia.gov.cn/ArrivalCardFillingPC/">Official arrival card ↗</a><a href="https://en.nia.gov.cn/n147418/n147463/c191530/content.html">Arrival-card guidance ↗</a></div>
+      </article></div>
+      <div class="col"><article class="advice h-100">
+        <h3>Alipay, WeChat & backup money</h3>
+        <ol>
+          <li><strong>Alipay.</strong> Register with a mobile number that can receive texts abroad. Go to <em>Me → Bank Cards</em> and add a supported international card. Use your passport name and complete identity verification if prompted.</li>
+          <li><strong>WeChat.</strong> Register with your mobile number and complete any signup security checks. Open <em>Me → Services → Wallet → Bank Cards</em>, add your card and follow the passport and issuer-verification prompts. Menu labels vary by app version.</li>
+          <li><strong>Prepare a second way to pay.</strong> Keep a Visa or Mastercard from a second issuer and about RMB 300–500 in small notes. Check fees in the wallet before confirming. If a QR fails, ask for a merchant payment code, try the other wallet or card, and contact the issuer if needed. Personal transfers and some mini-programs may reject foreign cards.</li>
+        </ol>
+        <p>Ask whether a physical foreign card is accepted. Larger hotels often have suitable terminals. Smaller shops may be easier with a merchant QR or RMB cash.</p>
+        <div class="inline-links"><a href="https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html">Official wallet setup ↗</a><a href="https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html">People’s Bank payment guide ↗</a></div>
+      </article></div>
+      <div class="col"><article class="advice h-100">
+        <h3>Internet, SIMs & verification texts</h3>
+        <p>Mainland Wi-Fi and locally routed mobile data restrict access to services including Google, Instagram and WhatsApp. International roaming keeps your home number available, subject to your carrier’s rates, SMS support and data routing. An overseas travel eSIM may route traffic differently, and many plans are data-only. Confirm China coverage, app access, activation and hotspot terms with the provider.</p>
+        <p>A mainland SIM can provide a local number. Bring your passport to a carrier shop for real-name registration. Some local booking, delivery and queueing services require a mainland number. With a data-only plan, keep your home line active for verification codes and ask hotels to call drivers or help with local reservations. Save addresses in Chinese and download offline translation before departure.</p>
+        <p>Access to GitHub Pages can vary by network in mainland China. Use Print guide to save a copy of your itinerary before departure.</p>
+        <div class="inline-links"><a href="https://www.gov.uk/foreign-travel-advice/china/safety-and-security#internet-access">Internet access guidance ↗</a><a href="https://en.nia.gov.cn/n147428/n147498/n147775/n147920/c159192/part/159200.pdf#page=11">NIA SIM registration guidance ↗</a><a href="https://en.greatfire.org/domain/github.io">GitHub Pages network measurements ↗</a></div>
+      </article></div>
+      <div class="col"><article class="advice h-100">
+        <h3>Hotels, trains & mountain bookings</h3>
+        <p>Use the passport spelling on your tickets. Bring the original passport and allow time for a staffed railway check if the gates cannot scan it. Ask hotels how they handle overseas passports, save the names and addresses in Chinese, and confirm your late check-in procedure.</p>
+        <p>Book a Wulingyuan base for the forest park and verify the gate and shuttle arrangements. Ask your Furong inn about luggage and stairs. Confirm passport ticketing and the current Pingshan route with the canyon operator. Add extra transfer time during holidays or bad weather.</p>
+        <div class="inline-links"><a href="https://www.12306.cn/en/faq.html?item=1">Railway passport FAQ ↗</a><a href="https://www.hfpsly.com/intro/14.html">Pingshan visitor information ↗</a></div>
+      </article></div>
+    </div>
+    <div class="app-heading"><h3>Apps to download before departure</h3><p>App Store availability depends on your region. Publisher links provide platform-specific options where offered.</p></div>
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
+      {{ range hugo.Data.apps }}{{ $appName := .name }}{{ $app := index hugo.Data.appassets .id }}
+      <div class="col"><article class="app-card h-100">
+        {{ with $app }}<img alt="" width="48" height="48" loading="lazy" src="{{ .path | relURL }}">{{ end }}
+        <div><p class="app-priority">{{ .priority }}</p><h4>{{ .name }}</h4><p>{{ .description }}</p>
+        <div class="inline-links">{{ with $app }}
+          <a href="{{ .store }}">App Store ↗<span class="visually-hidden"> for {{ $appName }}</span></a>
+          {{ with .android }}<a href="{{ . }}">Android ↗<span class="visually-hidden"> for {{ $appName }}</span></a>{{ end }}
+        {{ end }}<a href="{{ .url }}">Official site ↗<span class="visually-hidden"> for {{ .name }}</span></a></div></div>
+      </article></div>
+      {{ end }}
+    </div>
+    <p class="review-date">Entry and travel references reviewed {{ site.Params.reviewed }}. Recheck the official sources for your travel date.</p>
+  </div>
+</section>

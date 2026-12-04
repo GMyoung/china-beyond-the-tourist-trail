@@ -1,0 +1,68 @@
+<section class="section itinerary" id="itinerary" aria-labelledby="itinerary-title">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">The itinerary</p>
+      <h2 id="itinerary-title">Seven days, one remarkable route.</h2>
+      <p>Start in Chongqing, ride into the sandstone mountains, then follow the road into western Hubei. International flight days are outside this itinerary.</p>
+    </div>
+    <div class="route-tabs d-flex flex-wrap gap-2 mb-4" aria-label="Choose your itinerary">
+      <button type="button" class="btn btn-primary" data-route="full" aria-pressed="true">The full route</button>
+      <button type="button" class="btn btn-outline-primary" data-route="relaxed" aria-pressed="false">A slower week</button>
+    </div>
+    <div class="row g-4 route-layout">
+      <div class="col-lg-7">
+        {{ range $id := slice "full" "relaxed" }}
+        <div data-itinerary="{{ $id }}" {{ if eq $id "relaxed" }}hidden{{ end }}>
+          {{ if eq $id "relaxed" }}<p class="route-intro">Three nights in Chongqing, more time in Zhangjiajie and an optional Furong day trip. This route skips Hefeng and Enshi.</p>
+          {{ else }}<p class="route-intro">Two rail legs and two road transfers. Confirm the Furong–Hefeng driver and canyon entry before you book nonrefundable stays.</p>{{ end }}
+          {{ range index hugo.Data.days $id }}
+          {{ $photos := dict "chongqing" "chongqing" "pipa" "chongqing" "laojun" "chongqing" "teahouse" "chongqing" "golden-whip" "zhangjiajie" "yangjiajie" "zhangjiajie" "zhangjiajie" "zhangjiajie" "furong" "furong" "furong-morning" "furong" "hefeng" "hubei" "pingshan" "hubei" }}
+          <details class="day" {{ if eq .day 1 }}open{{ end }}>
+            <summary><span class="day-index">Day {{ .day }}</span><span><strong>{{ .destination }}</strong><small>{{ .title }}</small></span><span class="expand-icon" aria-hidden="true"></span></summary>
+            <div class="day-content">
+              {{ partial "photo.html" (dict "id" .photo "gallery" (index $photos .photo) "class" "day-photo" "label" true) }}
+              <p>{{ .body }}</p>
+              <dl class="day-meta"><div><dt>Getting around</dt><dd>{{ .mode }}</dd></div><div><dt>Timing</dt><dd>{{ .timing }}</dd></div><div><dt>Overnight</dt><dd>{{ .overnight }}</dd></div></dl>
+              <button type="button" class="text-button" data-transport="{{ .transport }}">Transport details <span aria-hidden="true">↗</span></button>
+            </div>
+          </details>
+          {{ end }}
+        </div>
+        {{ end }}
+      </div>
+      <div class="col-lg-5">
+        <aside id="route-map-panel" class="map-panel">
+          <h3>Explore the route</h3>
+          <p>Pick a stop or a line for travel details.</p>
+          <div class="map-actions" aria-label="Map views">
+            <button type="button" data-map-view="route" aria-pressed="true">Route</button>
+            <button type="button" data-map-view="city" aria-pressed="false">Chongqing</button>
+            <button type="button" data-map-view="park" aria-pressed="false">Zhangjiajie</button>
+            <button type="button" data-map-view="hubei" aria-pressed="false">Hefeng &amp; Enshi</button>
+            <button type="button" data-map-view="silk" aria-pressed="false">Dunhuang</button>
+          </div>
+          <div id="route-map" data-rivers="{{ "assets/rivers.geojson" | relURL }}" data-road="{{ "assets/roads.json" | relURL }}" role="region" aria-label="Interactive map with route stops and hiking locations"></div>
+          <p class="map-key"><span class="key-line"></span> Rail <span class="key-line road"></span> Road <span class="key-dot"></span> Sight or station</p>
+          <p class="map-note">Pins are approximate WGS84 locations. Follow the AMap place links for entrances and directions. Rail lines show connections. Switch layers for OpenStreetMap street detail where available.</p>
+          <ul class="map-links">
+            <li><button type="button" data-transport="rail-cq">Chongqing East to Zhangjiajie West <span>2–3 hr rail</span></button></li>
+            <li><button type="button" data-transport="rail-furong">Zhangjiajie West to Furongzhen <span>25–40 min rail</span></button></li>
+            <li data-full-leg><button type="button" data-transport="furong-hefeng">Furong to Hefeng <span>3–4 hr road estimate</span></button></li>
+            <li data-full-leg><button type="button" data-transport="canyon">Pingshan to Enshi city <span>2.5–3.5 hr road allowance</span></button></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+    <aside class="silk-road mt-5">
+      <div class="row g-0 align-items-center">
+        <div class="col-md-5">{{ partial "photo.html" (dict "id" "dunhuang" "gallery" "dunhuang" "class" "silk-photo" "label" true) }}</div>
+        <div class="col-md-7 silk-copy">
+          <p class="eyebrow">A separate Silk Road trip</p>
+          <h3>Save Dunhuang for another journey.</h3>
+          <p>Dunhuang belongs on its own trip through Gansu. Spend time in the dunes at Mingsha Mountain and Crescent Lake, book the Mogao Caves through the Dunhuang Academy, and confirm access to the Silk Road Heritage City visitor attraction before heading out.</p>
+          <div class="inline-links"><button type="button" class="text-button" data-map-jump="silk">See Dunhuang on the map ↗</button><a href="https://www.gswbj.gov.cn/a/2026/09/24/29645.html">Gansu Silk Road routes ↗</a></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>

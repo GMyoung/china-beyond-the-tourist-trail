@@ -1,0 +1,20 @@
+<dialog id="transport-dialog" class="guide-dialog" aria-labelledby="transport-title">
+  <div class="dialog-inner">
+    <form method="dialog"><button class="close-dialog" aria-label="Close transport information">×</button></form>
+    <p class="eyebrow" id="transport-mode"></p>
+    <h2 id="transport-title"></h2>
+    <p class="journey-time" id="transport-time"></p>
+    <p id="transport-description"></p>
+    <div class="inline-links"><a id="transport-source">Source ↗</a><a id="transport-action" hidden>Booking or operator ↗</a></div>
+  </div>
+</dialog>
+<dialog id="gallery-dialog" class="guide-dialog gallery-dialog" aria-labelledby="gallery-heading">
+  <div class="dialog-inner">
+    <form method="dialog"><button class="close-dialog" aria-label="Close photo gallery">×</button></form>
+    <h2 class="visually-hidden" id="gallery-heading">Destination photo gallery</h2>
+    <figure class="mb-0"><img id="gallery-image" alt=""><figcaption id="gallery-caption" aria-live="polite"></figcaption></figure>
+    <div class="gallery-controls"><button type="button" class="btn btn-outline-primary" id="gallery-prev">← Previous</button><span id="gallery-position"></span><button type="button" class="btn btn-outline-primary" id="gallery-next">Next →</button></div>
+    <a id="gallery-credit" class="gallery-credit">Photo source and license ↗</a>
+  </div>
+</dialog>
+<script type="application/json" id="guide-data">{{ dict "places" hugo.Data.map "transport" hugo.Data.transport "photos" hugo.Data.photos | jsonify | safeJS }}</script>

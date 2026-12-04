@@ -1,0 +1,15 @@
+<section class="section guides" id="local-guides" aria-labelledby="guides-title">
+  <div class="container">
+    <div class="section-heading"><p class="eyebrow">Community recommendations & sources</p><h2 id="guides-title">Read the local guides.</h2><p>Firsthand walks, food stops and travel notes in the original language, with short English summaries. Use the official pages for entry and booking rules.</p></div>
+    <div class="row row-cols-1 row-cols-md-2 g-4">
+      {{ range hugo.Data.guides }}
+      <div class="col"><article class="guide-group h-100">
+        <h3>{{ .platform }}</h3>
+        {{ range .links }}
+        <div class="guide-link"><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a>{{ with .original }}<span lang="zh-Hans" class="original">{{ . }}</span>{{ end }}<p>{{ .summary }}</p></div>
+        {{ end }}
+      </article></div>
+      {{ end }}
+    </div>
+  </div>
+</section>

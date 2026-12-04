@@ -1,0 +1,26 @@
+# China Beyond the Tourist Trail
+
+An English travel guide for a first visit to Chongqing, Zhangjiajie, Furong and western Hubei.
+
+[Open the guide](https://gmyoung.github.io/china-beyond-the-tourist-trail/)
+
+## Run locally
+
+Install Hugo Extended 0.171.0, then run:
+
+```sh
+hugo server
+```
+
+The production build is `hugo --minify`. It writes to `public/`. GitHub Actions publishes the main branch to GitHub Pages. No API key, user account, application server or JavaScript build is required.
+
+## Edit the guide
+
+- `data/days.json` contains both seven-day itineraries. `data/transport.json` contains transfers and their sources. `data/map.json` contains approximate WGS84 locations.
+- `data/gems.json`, `data/apps.json`, `data/checklist.json` and `data/guides.json` contain the rest of the content.
+- `layouts/` contains Hugo templates adapted from [Statichunt’s iWriter Hugo travel blog template, revision ddb0564](https://github.com/statichunt/iwriter-hugo/tree/ddb0564). The MIT license is included.
+- `static/assets/` contains the guide’s stylesheet, browser interactions and bundled route data. Leaflet uses WGS84 source coordinates with a Web Mercator view. AMap links use Chinese keyword searches, so they do not pass WGS84 coordinates into a GCJ-02 map.
+
+Before changing rail timings or entry guidance, check 12306 and official immigration sources again. Road geometry is based on OpenStreetMap routing. Times for road legs are itinerary buffers. Download links and outside map services can vary by region.
+
+Photographs and app graphics retain their respective rights and terms. Per-image credits, licenses and originals are listed on the site and in `data/photos.json`. Photo files are resized WebP copies. App marks are used to identify their official apps. The site is a noncommercial travel guide.

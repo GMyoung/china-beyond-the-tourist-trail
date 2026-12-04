@@ -1,0 +1,160 @@
+{
+  "full": [
+    {
+      "destination": "Chongqing",
+      "title": "Hilltop paths & hotpot",
+      "photo": "chongqing",
+      "overnight": "Chongqing · Yuzhong",
+      "body": "Start at Pipa Mountain Park and climb to Red Star Pavilion. Have tea around Qixinggang, then look for neighborhood hotpot and ask for a split broth if you want a milder half. End on the riverfront as the towers light up.",
+      "mode": "Metro and walking",
+      "timing": "Allow half a day plus dinner. Use the lower riverfront as a gentler alternative to more stair climbing.",
+      "transport": "pipa",
+      "day": 1
+    },
+    {
+      "destination": "Chongqing",
+      "title": "Stone steps, incense & street art",
+      "photo": "laojun",
+      "overnight": "Chongqing · Yuzhong",
+      "body": "Climb Huangge Ancient Trail from the lower Nanshan side, visit Laojundong, and stop for lunch around Huangjueya Old Street. Cross town by taxi or metro for Graffiti Street and tea at Jiaotong in Huangjueping. If the morning runs long, give the teahouse the rest of the afternoon.",
+      "mode": "Walking and cross-town transfer",
+      "timing": "Allow 2–3 hours for the Nanshan cluster and leave a separate transfer window for Huangjueping.",
+      "transport": "huangge",
+      "day": 2
+    },
+    {
+      "destination": "Zhangjiajie",
+      "title": "A train into the mountains",
+      "photo": "golden-whip",
+      "overnight": "Wulingyuan",
+      "body": "Ride from Chongqing East to Zhangjiajie West, then transfer by road to Wulingyuan. Drop your bag and take a short out-and-back walk along Golden Whip Stream if your arrival and last park shuttle allow it. With a late train, save the stream for tomorrow’s weather window.",
+      "mode": "High-speed rail and road",
+      "timing": "Budget 2–3 hours on the train and about 40–60 minutes by road to Wulingyuan, plus station and park transfers.",
+      "transport": "rail-cq",
+      "day": 3
+    },
+    {
+      "destination": "Zhangjiajie",
+      "title": "Among the sandstone pillars",
+      "photo": "zhangjiajie",
+      "overnight": "Wulingyuan",
+      "body": "Get to the park early for Yuanjiajie, the classic pillar viewpoints. Use park shuttles for Tianzi Mountain and add a short stop in Yangjiajie if visibility, queues and trail openings cooperate. To spend longer hiking in Yangjiajie, choose it in place of Tianzi Mountain.",
+      "mode": "Park shuttle and walking",
+      "timing": "Allow a full day. Confirm the gate, lift or cableway access and last downhill transport locally.",
+      "transport": "park",
+      "day": 4
+    },
+    {
+      "destination": "Furong Ancient Town",
+      "title": "A village over a waterfall",
+      "photo": "furong",
+      "overnight": "Furong Ancient Town",
+      "body": "Take the short train from Zhangjiajie West to Furongzhen and a local transfer into the old town. Leave bags at your inn, look for the raised timber houses, and see the cascade from both sides. Stay overnight for the illuminated falls and a quieter look in the morning.",
+      "mode": "High-speed rail and taxi",
+      "timing": "Allow about 25–40 minutes on the train, plus the road legs to and from the stations.",
+      "transport": "rail-furong",
+      "day": 5
+    },
+    {
+      "destination": "Hefeng",
+      "title": "A slow drive into Hubei",
+      "photo": "hefeng",
+      "overnight": "Rongmei · Hefeng County",
+      "body": "After breakfast in Furong, meet a driver for the mountain roads into Hefeng. Spend the late afternoon around Rongmei, the county seat. Ask your host where people go for noodles or a bowl of local cured pork, and have them confirm tomorrow’s canyon entry and onward ride.",
+      "mode": "Prebooked car",
+      "timing": "Allow 3–4 hours by road as a planning buffer. Get a written pickup time and door-to-door estimate from your host or driver.",
+      "transport": "furong-hefeng",
+      "day": 6
+    },
+    {
+      "destination": "Pingshan Canyon & Enshi",
+      "title": "Down into the gorge",
+      "photo": "pingshan",
+      "overnight": "Enshi city, if continuing tomorrow",
+      "body": "Go to the visitor center for your confirmed entry slot. Follow the open canyon route and expect steps, wet stone and a managed boat segment. Arrange your pickup before entering. After the canyon, drive to Enshi city and give yourself an overnight buffer before any onward train or flight.",
+      "mode": "Local car, walking, boat and onward road transfer",
+      "timing": "Allow 2–4 hours at the canyon and budget roughly 2.5–3.5 hours to Enshi as a planning allowance. Confirm both with the operator and driver.",
+      "transport": "canyon",
+      "day": 7
+    }
+  ],
+  "relaxed": [
+    {
+      "destination": "Chongqing",
+      "title": "Pipa Mountain and the river",
+      "photo": "chongqing",
+      "overnight": "Chongqing · Yuzhong",
+      "body": "Walk the park, have tea near Qixinggang and stay out for hotpot and the riverside skyline.",
+      "mode": "Metro and walking",
+      "timing": "A flexible arrival day. Start with dinner if you get in late.",
+      "transport": "pipa",
+      "day": 1
+    },
+    {
+      "destination": "Chongqing",
+      "title": "A morning on Nanshan",
+      "photo": "laojun",
+      "overnight": "Chongqing · Yuzhong",
+      "body": "Take Huangge Ancient Trail to Laojundong and linger over lunch in Huangjueya Old Street. Book a car down the hill if the steps have worn you out.",
+      "mode": "Walking and optional taxi",
+      "timing": "Allow 2–3 hours for the climb and temple, plus lunch.",
+      "transport": "huangge",
+      "day": 2
+    },
+    {
+      "destination": "Chongqing",
+      "title": "A day for Huangjueping",
+      "photo": "teahouse",
+      "overnight": "Chongqing · Yuzhong",
+      "body": "Look for murals around the old Sichuan Fine Arts Institute campus and sit down at Jiaotong Teahouse. Try douhua rice or a noodle shop in the neighborhood.",
+      "mode": "Metro or taxi and walking",
+      "timing": "Keep the afternoon free for a longer lunch or a second riverside walk.",
+      "transport": "huangjueping",
+      "day": 3
+    },
+    {
+      "destination": "Zhangjiajie",
+      "title": "Rail to Wulingyuan",
+      "photo": "golden-whip",
+      "overnight": "Wulingyuan",
+      "body": "Take a direct train to Zhangjiajie West and go straight to your Wulingyuan hotel. Take a short stream walk if you arrive early, or go tomorrow.",
+      "mode": "High-speed rail and road",
+      "timing": "Allow 2–3 hours on the train plus an estimated 40–60 minutes by road.",
+      "transport": "rail-cq",
+      "day": 4
+    },
+    {
+      "destination": "Zhangjiajie",
+      "title": "Yuanjiajie and Tianzi Mountain",
+      "photo": "zhangjiajie",
+      "overnight": "Wulingyuan",
+      "body": "Start with the landmark pillars and use the park shuttle to Tianzi Mountain if views are clear. Leave time for queues and the return to the gate.",
+      "mode": "Park shuttle and walking",
+      "timing": "One full day in the park.",
+      "transport": "park",
+      "day": 5
+    },
+    {
+      "destination": "Zhangjiajie",
+      "title": "Yangjiajie or the valley floor",
+      "photo": "yangjiajie",
+      "overnight": "Wulingyuan",
+      "body": "Pick an open Yangjiajie trail if you want another mountain day. Golden Whip Stream is the gentler choice if your legs need a break or the ridges are in cloud.",
+      "mode": "Park shuttle and walking",
+      "timing": "Leave this day flexible for weather and trail status.",
+      "transport": "yangjiajie",
+      "day": 6
+    },
+    {
+      "destination": "Furong or Zhangjiajie",
+      "title": "Waterfall day trip or a weather buffer",
+      "photo": "furong-morning",
+      "overnight": "Wulingyuan or Zhangjiajie city",
+      "body": "Take the train to Furongzhen and return to Zhangjiajie after seeing the waterfall and timber houses. If you have an early departure or had a foggy park day, use today in Zhangjiajie and skip the extra transfer.",
+      "mode": "Optional return train and taxi",
+      "timing": "Allow 25–40 minutes each way by train plus transfers. Check both trains and leave a buffer before onward travel.",
+      "transport": "rail-furong",
+      "day": 7
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "alipay",
+    "name": "Alipay",
+    "priority": "Essential",
+    "description": "Pay merchants, open local metro codes and find ride-hailing in supported cities.",
+    "url": "https://www.alipay.com/"
+  },
+  {
+    "id": "wechat",
+    "name": "WeChat",
+    "priority": "Essential",
+    "description": "Message hotels or drivers, use mini-programs and activate Weixin Pay.",
+    "url": "https://www.wechat.com/"
+  },
+  {
+    "id": "amap",
+    "name": "AMap",
+    "priority": "Essential",
+    "description": "Navigate in mainland China. Save Chinese place names and confirm which station or park gate you need.",
+    "url": "https://www.amap.com/"
+  },
+  {
+    "id": "didi",
+    "name": "DiDi",
+    "priority": "Recommended",
+    "description": "Request rides in supported areas. The Alipay mini-program is an alternative if the standalone app is unavailable in your store.",
+    "url": "https://www.didiglobal.com/"
+  },
+  {
+    "id": "trip",
+    "name": "Trip.com",
+    "priority": "Recommended",
+    "description": "Search and book hotels, flights and trains in English.",
+    "url": "https://www.trip.com/pages/appdownload/"
+  },
+  {
+    "id": "rail",
+    "name": "Railway 12306",
+    "priority": "Recommended",
+    "description": "Book trains directly with China Railway using your passport. An English booking site is available.",
+    "url": "https://www.12306.cn/en/"
+  },
+  {
+    "id": "translate",
+    "name": "Google Translate",
+    "priority": "Recommended",
+    "description": "Download Chinese before arrival for supported offline translation. Check camera and text features in airplane mode.",
+    "url": "https://support.google.com/translate/answer/6142473?hl=en"
+  },
+  {
+    "id": "rednote",
+    "name": "Xiaohongshu / RedNote",
+    "priority": "Recommended",
+    "description": "Find neighborhood walks, cafés and recent visitor photos. Search Chinese place names for more results.",
+    "url": "https://www.xiaohongshu.com/"
+  },
+  {
+    "id": "dianping",
+    "name": "Dianping",
+    "priority": "Recommended",
+    "description": "Browse user reviews, photos and menus to pick a restaurant. Much of the content is in Chinese.",
+    "url": "https://h5.dianping.com/app/app-m-user-growth/download.html?notitlebar=1"
+  },
+  {
+    "id": "meituan",
+    "name": "Meituan",
+    "priority": "Optional",
+    "description": "Order food and browse local services. Some flows may require a mainland phone number or help from your hotel.",
+    "url": "https://www.meituan.com/"
+  }
+]

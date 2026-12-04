@@ -1,0 +1,89 @@
+{
+  "rail-cq": {
+    "title": "Chongqing East → Zhangjiajie West",
+    "mode": "High-speed rail",
+    "time": "2–3 hr planning window",
+    "detail": "Book 重庆东 → 张家界西 in 12306. The published fastest ride is 2 hr 2 min. Check the exact service on your date and allow time to reach Chongqing East, clear station security and transfer to Wulingyuan at the other end.",
+    "url": "https://www.enghunan.gov.cn/hneng/News/Localnews/202604/t20260418_33957885.html",
+    "action": "https://www.12306.cn/en/"
+  },
+  "rail-furong": {
+    "title": "Zhangjiajie West → Furongzhen",
+    "mode": "High-speed rail + local taxi",
+    "time": "25–40 min on the train",
+    "detail": "Book 张家界西 → 芙蓉镇. The Hunan government describes a roughly 40-minute run and station-to-town connections. Build time for the ride from Wulingyuan to Zhangjiajie West and the final transfer to your inn. On the relaxed route, book both directions if going as a day trip.",
+    "url": "https://hunan.gov.cn/hnszf/hnyw/sy/hnyw1/202608/t20260823_34049265.html",
+    "action": "https://www.12306.cn/en/"
+  },
+  "furong-hefeng": {
+    "title": "Furong Ancient Town → Rongmei, Hefeng",
+    "mode": "Prearranged car",
+    "time": "3–4 hr by road · planning allowance",
+    "detail": "OpenStreetMap routing gives roughly 198 km between the town centers. Allow 3–4 hours for hotel pickup, mountain roads and stops. Confirm the exact route, drive time and driver contact with your Furong host or driver. A direct public-transport connection is unverified.",
+    "url": "https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=28.7431%2C109.9462%3B29.889%2C110.03"
+  },
+  "canyon": {
+    "title": "Hefeng → Pingshan Canyon → Enshi city",
+    "mode": "Local car + managed boat + onward road transfer",
+    "time": "Around 2.5–3.5 hr onward by road · planning estimate",
+    "detail": "The operator estimates about 20 minutes from the Hefeng county seat and about 2.5 hours between the canyon and Enshi railway station. Check the passport booking procedure and latest notice for available routes. A December 1, 2026 notice set entry from 10:00 to 16:00 during works. Check again before leaving. The official WeChat account is 鹤峰屏山旅游景区. If the canyon closes, have lunch in Hefeng and continue to Enshi.",
+    "url": "https://www.hfpsly.com/problem.html",
+    "action": "https://www.hfpsly.com/comp/portalResNews/list.do?cid=5&compId=portalResNews_list-16345196091018240"
+  },
+  "park": {
+    "title": "Zhangjiajie West → Wulingyuan and park gates",
+    "mode": "Taxi or confirmed shuttle · park eco-buses",
+    "time": "40–60 min road allowance to Wulingyuan",
+    "detail": "Use Wulingyuan (武陵源) as your hotel base and confirm your first trail’s entrance with your host. The eastern gate is handy for Bailong Elevator connections. For Golden Whip Stream, agree on the best open access point and allow time for shuttles. Keep the park’s final downhill transport in mind.",
+    "url": "https://whc.unesco.org/en/list/640/"
+  },
+  "pipa": {
+    "title": "Pipa Mountain Park",
+    "mode": "Metro + uphill walk",
+    "time": "45–75 min on site",
+    "detail": "From Qixinggang, follow the Chinese park name through Yuzhong’s local streets. Expect steps and sloping paths.",
+    "url": "https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202403/t20240322_13056848.html"
+  },
+  "huangge": {
+    "title": "Huangge trail and Huangjueya",
+    "mode": "Walking + optional downhill taxi",
+    "time": "2–3 hr for the Nanshan cluster",
+    "detail": "Ask for the lower trail entrance from Shangxinjie and confirm any detours. The many steps can be slick after rain. Walk on to the old street and Laojundong, then use road transport for Huangjueping.",
+    "url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202511/t20251128_15196810.html"
+  },
+  "laojun": {
+    "title": "Laojundong Taoist Temple",
+    "mode": "Uphill walking",
+    "time": "45–90 min on site",
+    "detail": "Combine it with the Huangge trail and old street. Confirm current access at the temple and take the steps slowly.",
+    "url": "https://www.zhihu.com/tardis/bd/ans/704080235"
+  },
+  "huangjueping": {
+    "title": "Huangjueping street art",
+    "mode": "Metro or taxi + walking",
+    "time": "1.5–3 hr in the district",
+    "detail": "Save 黄桷坪涂鸦一条街. Treat Huangjueping as a separate district from Huangjueya Old Street, and leave time to cross town.",
+    "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/"
+  },
+  "teahouse": {
+    "title": "Jiaotong Teahouse",
+    "mode": "Walk from Graffiti Street",
+    "time": "45–90 min on site",
+    "detail": "Use the Chinese name 交通茶馆 with Huangjueping. Check opening details on the day and bring cash in case your payment app stalls.",
+    "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/"
+  },
+  "yangjiajie": {
+    "title": "Yangjiajie, Zhangjiajie National Forest Park",
+    "mode": "Park shuttle and hiking",
+    "time": "2–4 hr on site",
+    "detail": "Choose an open trail and check its stairs, exposed sections and return shuttle. Save a little extra time for the way back to your gate.",
+    "url": "https://whc.unesco.org/en/list/640/"
+  },
+  "dunhuang": {
+    "title": "Dunhuang · a separate Silk Road trip",
+    "mode": "Separate domestic flight or rail planning",
+    "time": "Plan a separate stay",
+    "detail": "Set aside time for Mingsha Mountain and Crescent Lake, the Silk Road Heritage City visitor attraction, and the Mogao Caves. Check Mogao reservations with the Dunhuang Academy. Verify the active entrance and operating status of Heritage City locally.",
+    "url": "https://www.dha.ac.cn/"
+  }
+}

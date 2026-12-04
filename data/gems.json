@@ -1,0 +1,82 @@
+[
+  {
+    "id": "pipa",
+    "name": "Pipa Mountain",
+    "region": "Chongqing",
+    "crowd": "Neighborhood park",
+    "time": "45–75 min",
+    "body": "Climb to Red Star Pavilion for a view over Yuzhong’s rooftops. The paths are used for everyday walks and exercise, especially in the morning.",
+    "why": "Go for the hilltop view and the streets around Qixinggang.",
+    "source": "https://www.cqyz.gov.cn/zjyz/lyyz/lswh/tk/202403/t20240322_13056848.html"
+  },
+  {
+    "id": "huangge",
+    "name": "Huangge Ancient Trail",
+    "region": "Chongqing",
+    "crowd": "Popular local walk",
+    "time": "1–2 hr",
+    "body": "Stone steps climb through Nanshan to Huangjueya Old Street. The path was once part of a trade route south out of Chongqing. Weekends bring local hikers.",
+    "why": "Go for old stone paths, shade and a break from the riverside crowds.",
+    "source": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202511/t20251128_15196810.html"
+  },
+  {
+    "id": "laojun",
+    "name": "Laojundong Taoist Temple",
+    "region": "Chongqing",
+    "crowd": "Working temple",
+    "time": "45–90 min",
+    "body": "Follow the stairs through an active Taoist complex on Nanshan. The upper terraces open to broad city views on clear days.",
+    "why": "Go for the temple courtyards and views. Follow posted photography rules and give worshippers space.",
+    "source": "https://www.zhihu.com/tardis/bd/ans/704080235"
+  },
+  {
+    "id": "huangjueping",
+    "name": "Huangjueping",
+    "region": "Chongqing",
+    "crowd": "Local district with visitor stops",
+    "time": "1.5–3 hr",
+    "body": "Look for painted façades beside the old Sichuan Fine Arts Institute campus, then turn down a side street for douhua rice or noodles.",
+    "why": "Go for art and everyday meals. The main mural stretch draws visitors.",
+    "source": "https://www.bilibili.com/video/BV1tM4y1h7Zg/"
+  },
+  {
+    "id": "teahouse",
+    "name": "Jiaotong Teahouse",
+    "region": "Chongqing",
+    "crowd": "Neighborhood institution",
+    "time": "45–90 min",
+    "body": "Wooden benches, tea glasses and conversations fill this long-running Huangjueping teahouse. It has also become a popular photography stop.",
+    "why": "Order a tea and settle in. Ask before photographing people at nearby tables.",
+    "source": "https://www.bilibili.com/video/BV1tM4y1h7Zg/"
+  },
+  {
+    "id": "yangjiajie",
+    "name": "Yangjiajie",
+    "region": "Zhangjiajie",
+    "crowd": "Quieter pocket of a major park",
+    "time": "2–4 hr",
+    "body": "Narrow ridges, forested slopes and long rock walls make this sector a worthwhile change of pace. Open paths and conditions vary.",
+    "why": "Go for longer stretches on foot with fewer tour groups on some trails. Check steep sections and closures at the gate.",
+    "source": "https://whc.unesco.org/en/list/640/"
+  },
+  {
+    "id": "hefeng",
+    "name": "Hefeng County",
+    "region": "Western Hubei",
+    "crowd": "Mountain county seat",
+    "time": "2–4 hr in Rongmei",
+    "body": "Stay in Rongmei for an evening in county-town streets, markets and small restaurants. The bridges and hills in the surrounding county show how closely roads follow the valleys.",
+    "why": "Go for the stopover itself, with time to sit down to dinner before the canyon.",
+    "source": "https://www.hfpsly.com/"
+  },
+  {
+    "id": "pingshan",
+    "name": "Pingshan Canyon",
+    "region": "Hefeng County",
+    "crowd": "Popular, capacity-managed attraction",
+    "time": "2–4 hr on site",
+    "body": "Sheer walls and clear water define this narrow gorge. The standard route can involve wet stairways and a transit boat. The staged floating-boat photo is a separate experience.",
+    "why": "Go for the canyon scenery. Water clarity, route access and boat operations depend on conditions.",
+    "source": "https://www.hfpsly.com/intro/14.html"
+  }
+]

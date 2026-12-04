@@ -1,0 +1,61 @@
+{
+  "alipay": {
+    "path": "media/app-alipay.webp",
+    "publisher": "Alipay (Hangzhou) Technology Co., Ltd.",
+    "store": "https://apps.apple.com/us/app/alipay-simplify-your-life/id333206289",
+    "android": "https://play.google.com/store/apps/details?id=com.eg.android.AlipayGphone&hl=en"
+  },
+  "wechat": {
+    "path": "media/app-wechat.webp",
+    "publisher": "Tencent Technology (Shenzhen) Company Limited",
+    "store": "https://apps.apple.com/us/app/wechat/id414478124",
+    "android": "https://play.google.com/store/apps/details?id=com.tencent.mm&hl=en"
+  },
+  "amap": {
+    "path": "media/app-amap.webp",
+    "publisher": "AutoNavi Information Technology Co. Ltd.",
+    "store": "https://apps.apple.com/us/app/amap-global/id461703208",
+    "android": "https://play.google.com/store/apps/details?id=com.autonavi.minimap&hl=en"
+  },
+  "didi": {
+    "path": "media/app-didi.webp",
+    "publisher": "Didi Chuxing (Beijing) Network Platform Technology Co., Ltd",
+    "store": "https://apps.apple.com/app/id554499054"
+  },
+  "trip": {
+    "path": "media/app-trip.webp",
+    "publisher": "Trip.com Travel Singapore Pte. Ltd.",
+    "store": "https://apps.apple.com/us/app/trip-com-book-flights-hotels/id681752345",
+    "android": "https://play.google.com/store/apps/details?id=ctrip.english&hl=en"
+  },
+  "rail": {
+    "path": "media/app-rail.webp",
+    "publisher": "ACADEMY OF RAILWAY SCIENCES CO., ltd.",
+    "store": "https://apps.apple.com/app/id564818797",
+    "android": "https://kyfw.12306.cn/otn/appDownload/init"
+  },
+  "translate": {
+    "path": "media/app-translate.webp",
+    "publisher": "Google LLC",
+    "store": "https://apps.apple.com/us/app/google-translate/id414706506",
+    "android": "https://play.google.com/store/apps/details?id=com.google.android.apps.translate&hl=en"
+  },
+  "rednote": {
+    "path": "media/app-rednote.webp",
+    "publisher": "Xingin Information Technology (Shanghai) Co., Ltd",
+    "store": "https://apps.apple.com/us/app/rednote/id741292507",
+    "android": "https://play.google.com/store/apps/details?id=com.xingin.xhs&hl=en"
+  },
+  "dianping": {
+    "path": "media/app-dianping.webp",
+    "publisher": "Hanhai Information Technology (Shanghai) Co.Ltd",
+    "store": "https://apps.apple.com/app/id351091731",
+    "android": "https://play.google.com/store/apps/details?id=com.dianping.v1&hl=en"
+  },
+  "meituan": {
+    "path": "media/app-meituan.webp",
+    "publisher": "Sankuai Technology Co., Ltd.",
+    "store": "https://apps.apple.com/app/id423084029",
+    "android": "https://play.google.com/store/apps/details?id=com.sankuai.meituan&hl=en"
+  }
+}

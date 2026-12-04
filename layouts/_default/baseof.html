@@ -1,0 +1,32 @@
+<!-- Adapted from iWriter Hugo by Statichunt. MIT license included. -->
+<!doctype html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#243a2e">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta property="og:title" content="{{ site.Title }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:image" content="{{ "media/chongqing.webp" | absURL }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="{{ "assets/favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="preload" href="{{ "media/chongqing.webp" | relURL }}" as="image">
+  <link rel="stylesheet" href="{{ "vendor/bootstrap.min.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "vendor/leaflet.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/guide.css" | relURL }}">
+  <script defer src="{{ "vendor/bootstrap.collapse.js" | relURL }}"></script>
+  <script defer src="{{ "vendor/leaflet.js" | relURL }}"></script>
+  <script defer src="{{ "assets/guide.js" | relURL }}"></script>
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to guide</a>
+  {{ partial "essentials/header.html" . }}
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  {{ partial "essentials/footer.html" . }}
+  {{ partial "dialogs.html" . }}
+</body>
+</html>
