@@ -10,44 +10,34 @@
     <h1 id="hero-title" class="display-2 mb-3 text-shadow">China Beyond<br> the Tourist Trail</h1>
     <p class="hero-subtitle">{{ site.Params.description }}</p>
     <div class="route-tags d-flex flex-wrap justify-content-center">
-      <a href="#chongqing">City walks</a>
+      <a href="#chongqing">City walk</a>
       <a href="#zhangjiajie">Mountain trails</a>
       <a href="#furong">Ancient towns</a>
       <a href="#pingshan">Canyons</a>
+      <a href="#apps">Download apps</a>
     </div>
-    <div class="hero-actions"><a class="btn btn-primary" href="#explore">Explore destinations <span aria-hidden="true">↓</span></a><button class="hero-secondary" type="button" data-share>Copy guide link <span aria-hidden="true">↗</span></button></div>
+    <div class="hero-actions"><a class="btn btn-primary" href="#explore">Start exploring <span aria-hidden="true">↓</span></a><button class="hero-secondary" type="button" data-share>Copy guide link <span aria-hidden="true">↗</span></button></div>
     <p id="share-status" class="share-status" role="status"></p>
   </div>
   <p class="hero-caption">Zhangjiajie · Pillars below Tianzi Mountain</p>
 </header>
 
-<section class="trip-overview" id="explore" aria-labelledby="explore-title">
-  <div class="container">
-    <div class="section-heading"><p class="eyebrow">Explore China</p><h2 id="explore-title">Where to wander.</h2><p>Pick the place that catches your eye. Open its field notes for nearby walks, food stops and ways to get around.</p></div>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
-      {{ range hugo.Data.destinations }}
-      <div class="col">
-        <article id="{{ .id }}" class="overview-card card-hover h-100">
-          {{ partial "photo.html" (dict "id" .photo "gallery" .gallery "class" "overview-photo" "label" true) }}
-          <div class="overview-card-copy">
-            <p class="place-theme">{{ .theme }}</p>
-            <h3>{{ .name }}</h3><p>{{ .intro }}</p>
-            <details class="field-notes"><summary>Field notes</summary>
-              {{ range .notes }}<p>{{ . }}</p>{{ end }}
-              <button type="button" class="text-button" data-map-jump="{{ .view }}">Find {{ .name }} on the map ↗</button>
-              {{ if eq .id "dunhuang" }}<a href="https://www.dha.ac.cn/">Dunhuang Academy ↗</a>{{ end }}
-            </details>
-          </div>
-        </article>
-      </div>
-      {{ end }}
-    </div>
+<section id="explore" class="feed-section" aria-labelledby="walk-title">
+  {{ partial "chapter.html" (dict "id" "walk-title" "title" "City walk") }}
+  <div class="container feed-body">{{ partial "destination-post.html" (index hugo.Data.destinations 0) }}</div>
+</section>
+{{ partial "apps.html" . }}
+<section id="destinations" class="feed-section" aria-labelledby="destination-title">
+  {{ partial "chapter.html" (dict "id" "destination-title" "title" "Destination stories") }}
+  <div class="container feed-body">
+    {{ range after 1 hugo.Data.destinations }}{{ partial "destination-post.html" . }}{{ end }}
+    <button id="more-stories" class="btn btn-outline-primary" type="button" hidden>Read more destinations ↓</button>
   </div>
 </section>
-
 {{ partial "gems.html" . }}
 {{ partial "itinerary.html" . }}
 {{ partial "essentials.html" . }}
 {{ partial "checklist.html" . }}
 {{ partial "guides.html" . }}
+{{ partial "business.html" . }}
 {{ end }}

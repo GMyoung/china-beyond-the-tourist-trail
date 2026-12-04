@@ -9,26 +9,26 @@ description = "Find a hillside teahouse in Chongqing, follow a stream through Zh
 reviewed = "December 4, 2026"
 
 [[menus.main]]
-name = "Explore"
+name = "City Walk"
 url = "#explore"
+weight = 10
+[[menus.main]]
+name = "Apps"
+url = "#apps"
 weight = 20
 [[menus.main]]
-name = "Route Map"
-url = "#itinerary"
-weight = 25
-[[menus.main]]
-name = "Hidden Gems"
-url = "#hidden-gems"
+name = "Destinations"
+url = "#destinations"
 weight = 30
-[[menus.main]]
-name = "Travel Essentials"
-url = "#essentials"
-weight = 40
 [[menus.main]]
 name = "Checklist"
 url = "#checklist"
-weight = 50
+weight = 40
 [[menus.main]]
 name = "Local Guides"
 url = "#local-guides"
+weight = 50
+[[menus.main]]
+name = "Business"
+url = "#business"
 weight = 60

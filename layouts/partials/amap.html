@@ -1,2 +1,1 @@
-{{- $query := . -}}
-{{- printf "https://www.amap.com/ssr/embed/search?keyword=%s" ($query | urlquery) -}}
+{{- printf "https://uri.amap.com/search?keyword=%s&view=list&callnative=1&src=ChinaTravelGuide" (. | urlquery) -}}

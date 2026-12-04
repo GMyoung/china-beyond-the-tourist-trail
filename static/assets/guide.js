@@ -9,7 +9,6 @@ const gallery = {
   chongqing: ["chongqing", "pipa", "huangge", "huangjueya", "laojun", "huangjueping", "teahouse"],
   zhangjiajie: ["zhangjiajie", "yuanjiajie", "golden-whip", "yangjiajie"],
   furong: ["furong", "furong-morning"],
-  furong: ["furong", "furong-station"],
   hubei: ["hefeng", "pingshan", "pingshan-water"],
   pingshan: ["pingshan", "pingshan-water"],
   huangge: ["huangge", "huangge-view", "huangjueya"]
@@ -132,7 +131,7 @@ function makePopup(place) {
   chinese.lang = "zh-Hans";
   chinese.textContent = place.zh;
   const amap = document.createElement("a");
-  amap.href = `https://www.amap.com/ssr/embed/search?keyword=${encodeURIComponent(place.zh)}`;
+  amap.href = `https://uri.amap.com/search?keyword=${encodeURIComponent(place.zh)}&view=list&callnative=1&src=ChinaTravelGuide`;
   amap.textContent = "Open in AMap ↗";
   const info = document.createElement("button");
   info.type = "button";
@@ -254,11 +253,6 @@ document.addEventListener("click", event => {
   if (button.dataset.transport) openTransport(button.dataset.transport);
   if (button.dataset.route) switchItinerary(button.dataset.route);
   if (button.dataset.mapView) switchMapView(button.dataset.mapView);
-  if (button.dataset.mapJump) {
-    switchMapView(button.dataset.mapJump);
-    document.querySelector("#route-map-panel").scrollIntoView({ block: "start" });
-    document.querySelector(`[data-map-view="${button.dataset.mapJump}"]`).focus({ preventScroll: true });
-  }
   if (button.hasAttribute("data-print")) window.print();
   if (button.dataset.gallery) {
     galleryItems = (gallery[button.dataset.gallery] ?? [button.dataset.photo]).filter(id => photos[id]);
@@ -279,7 +273,7 @@ navigation.addEventListener("click", event => {
 
 let closedBeforePrint = [];
 window.addEventListener("beforeprint", () => {
-  closedBeforePrint = [...document.querySelectorAll(".field-notes:not([open]), .timeline-stop:not([hidden]) details:not([open])")];
+  closedBeforePrint = [...document.querySelectorAll(".walk-alternative:not([open]), .timeline-stop:not([hidden]) details:not([open])")];
   for (const detail of closedBeforePrint) detail.open = true;
 });
 window.addEventListener("afterprint", () => {
@@ -287,4 +281,55 @@ window.addEventListener("afterprint", () => {
   closedBeforePrint = [];
 });
 
-initMap();
+const mapPanel = document.querySelector("#route-map-panel");
+mapPanel.addEventListener("toggle", () => {
+  if (!mapPanel.open) return;
+  if (!map) initMap();
+  if (map) {
+    map.invalidateSize();
+    renderMap();
+  }
+});
+
+const siteHeader = document.querySelector(".site-header");
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty("--header-height", siteHeader.offsetHeight + "px");
+}
+updateHeaderHeight();
+if ("ResizeObserver" in window) new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
+const moreStories = document.querySelector("#more-stories");
+const stories = [...document.querySelectorAll("#destinations .story-post")];
+if ("IntersectionObserver" in window && stories.length > 2) {
+  let visibleCount = 2;
+  const refresh = () => {
+    stories.forEach((story, index) => story.hidden = index >= visibleCount);
+    moreStories.hidden = visibleCount >= stories.length;
+  };
+  const revealLinkedStory = () => {
+    const index = stories.findIndex(story => "#" + story.id === location.hash);
+    if (index >= visibleCount) {
+      visibleCount = index + 1;
+      refresh();
+      stories[index].scrollIntoView({ block: "start" });
+    }
+  };
+  function revealBatch(focusNew = false) {
+    const firstNew = stories[visibleCount];
+    visibleCount = Math.min(visibleCount + 2, stories.length);
+    refresh();
+    if (focusNew && firstNew) {
+      firstNew.tabIndex = -1;
+      firstNew.focus();
+    }
+  }
+  refresh();
+  revealLinkedStory();
+  window.addEventListener("hashchange", revealLinkedStory);
+  moreStories.addEventListener("click", () => revealBatch(true));
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) revealBatch();
+    if (moreStories.hidden) observer.disconnect();
+  }, { rootMargin: "0px 0px 300px 0px" });
+  observer.observe(moreStories);
+}

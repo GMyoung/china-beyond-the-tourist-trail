@@ -1,6 +1,7 @@
 <section class="section essentials" id="essentials" aria-labelledby="essentials-title">
-  <div class="container">
-    <div class="section-heading"><p class="eyebrow">Before you go</p><h2 id="essentials-title">Travel essentials.</h2><p>Set up payments and maps before you land. Keep the official entry links and a few offline backups handy.</p></div>
+  {{ partial "chapter.html" (dict "id" "essentials-title" "title" "Travel essentials") }}
+  <div class="container feed-body">
+    <p class="feed-lede">Set up payments and maps before you land. Keep the official entry links and a few offline backups handy.</p>
     <div class="row row-cols-1 row-cols-lg-2 g-4 essentials-grid">
       <div class="col"><article class="advice h-100">
         <h3>Visas, transit & arrival cards</h3>
@@ -23,7 +24,7 @@
         <h3>Internet, SIMs & verification texts</h3>
         <p>Mainland Wi-Fi and locally routed mobile data restrict access to services including Google, Instagram and WhatsApp. International roaming keeps your home number available, subject to your carrier’s rates, SMS support and data routing. An overseas travel eSIM may route traffic differently, and many plans are data-only. Confirm China coverage, app access, activation and hotspot terms with the provider.</p>
         <p>A mainland SIM can provide a local number. Bring your passport to a carrier shop for real-name registration. Some local booking, delivery and queueing services require a mainland number. With a data-only plan, keep your home line active for verification codes and ask hotels to call drivers or help with local reservations. Save addresses in Chinese and download offline translation before departure.</p>
-        <p>Access to GitHub Pages can vary by network in mainland China. Use Print guide to save a copy of your itinerary before departure.</p>
+        <p>Access to GitHub Pages can vary by network in mainland China. Use Print guide to save a copy of the guide before departure.</p>
         <div class="inline-links"><a href="https://www.gov.uk/foreign-travel-advice/china/safety-and-security#internet-access">Internet access guidance ↗</a><a href="https://en.nia.gov.cn/n147428/n147498/n147775/n147920/c159192/part/159200.pdf#page=11">NIA SIM registration guidance ↗</a><a href="https://en.greatfire.org/domain/github.io">GitHub Pages network measurements ↗</a></div>
       </article></div>
       <div class="col"><article class="advice h-100">
@@ -32,19 +33,6 @@
         <p>Book a Wulingyuan base for the forest park and verify the gate and shuttle arrangements. Ask your Furong inn about luggage and stairs. Confirm passport ticketing and the current Pingshan route with the canyon operator. Add extra transfer time during holidays or bad weather.</p>
         <div class="inline-links"><a href="https://www.12306.cn/en/faq.html?item=1">Railway passport FAQ ↗</a><a href="https://www.hfpsly.com/intro/14.html">Pingshan visitor information ↗</a></div>
       </article></div>
-    </div>
-    <div class="app-heading"><h3>Apps to download before departure</h3><p>App Store availability depends on your region. Publisher links provide platform-specific options where offered.</p></div>
-    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
-      {{ range hugo.Data.apps }}{{ $appName := .name }}{{ $app := index hugo.Data.appassets .id }}
-      <div class="col"><article class="app-card h-100">
-        {{ with $app }}<img alt="" width="48" height="48" loading="lazy" src="{{ .path | relURL }}">{{ end }}
-        <div><p class="app-priority">{{ .priority }}</p><h4>{{ .name }}</h4><p>{{ .description }}</p>
-        <div class="inline-links">{{ with $app }}
-          <a href="{{ .store }}">App Store ↗<span class="visually-hidden"> for {{ $appName }}</span></a>
-          {{ with .android }}<a href="{{ . }}">Android ↗<span class="visually-hidden"> for {{ $appName }}</span></a>{{ end }}
-        {{ end }}<a href="{{ .url }}">Official site ↗<span class="visually-hidden"> for {{ .name }}</span></a></div></div>
-      </article></div>
-      {{ end }}
     </div>
     <p class="review-date">Entry and travel references reviewed {{ site.Params.reviewed }}. Recheck the official sources for your travel date.</p>
   </div>

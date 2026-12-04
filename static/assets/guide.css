@@ -233,7 +233,68 @@ progress { height: 9px; width: 100%; max-width: 280px; accent-color: var(--emera
     }
   }
 }
+/* The chapter bar sticks only while its own section is in view. */
+:root { --header-height: 72px; --chapter-height: 48px; }
+html { scroll-padding-top: calc(var(--header-height) + var(--chapter-height) + .75rem); }
+main > section { padding-block: 0 !important; }
+.chapter-bar { position: sticky; top: var(--header-height); z-index: 8; background: #f9fafbf7; border-block: 1px solid var(--line); backdrop-filter: blur(9px); }
+.chapter-inner { min-height: var(--chapter-height); display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.chapter-inner h2 { margin: 0; font: 650 .94rem/1.25 var(--body); letter-spacing: 0; }
+.chapter-inner a { color: var(--muted); font-size: .78rem; }
+.feed-body { max-width: 995px; padding-block: clamp(1.5rem, 4vw, 3.5rem); }
+.feed-lede { max-width: 65ch; margin: 0 0 1.4rem; color: var(--muted); }
+.story-post { background: white; border-radius: 1rem; overflow: hidden; border: 1px solid var(--line); }
+.story-post + .story-post { margin-top: 1.5rem; }
+.story-photo { width: 100%; height: clamp(200px, 27vw, 340px); }
+.story-copy { padding: clamp(1.2rem, 3vw, 2rem); }
+.story-copy h3 { font-size: clamp(2.2rem, 4vw, 3.35rem); margin-bottom: .8rem; }
+.story-copy > p, .walk-stops { max-width: 68ch; }
+.story-links { display: flex; align-items: baseline; flex-wrap: wrap; gap: .6rem 1.25rem; font-size: .86rem; font-weight: 600; }
+.walk-stops { margin: 1.25rem 0; padding-left: 1.8rem; }
+.walk-stops li { padding: .38rem 0 .65rem .25rem; }
+.walk-stops li::marker { font-weight: 700; color: var(--emerald); }
+.walk-stops p { margin: .2rem 0; }
+.walk-stops a, .walk-credit { font-size: .85rem; }
+.walk-alternative { margin-top: .9rem; font-size: .87rem; }
+.walk-alternative summary { font-weight: 650; cursor: pointer; color: var(--emerald); }
+.walk-alternative p { margin: .55rem 0; }
+.walk-credit { margin: .75rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
+#more-stories { margin-top: 1.2rem; }
+.apps-section { background: #f0fdf8; }
+.app-tier { font: 650 1.12rem var(--body); margin: 1.5rem 0 .65rem; }
+.downloads { list-style: none; padding: 0; background: white; border: 1px solid var(--line); border-radius: 1rem; }
+.downloads li { display: grid; align-items: center; grid-template-columns: 52px 1fr minmax(142px, auto); column-gap: 1.15rem; padding: 1rem 1.25rem; }
+.downloads li + li { border-top: 1px solid var(--line); }
+.downloads img { border-radius: 12px; border: 1px solid var(--line); }
+.download-copy h4 { font: 650 1rem var(--body); margin: 0 0 .25rem; }
+.download-copy p { font-size: .87rem; margin: 0; color: var(--muted); }
+.download-actions { display: flex; flex-wrap: wrap; gap: .38rem; max-width: 320px; }
+.download-actions a { border-radius: .5rem; background: var(--mint); color: #065f46; padding: .4rem .58rem; font-size: .76rem; font-weight: 650; text-decoration: none; }
+.download-actions a:hover { text-decoration: underline; }
+.download-actions .publisher { background: transparent; }
+#route-map-panel { position: static; }
+#route-map-panel summary { color: var(--emerald); font-weight: 650; cursor: pointer; }
+#route-map-panel[open] summary { margin-bottom: .7rem; }
+.business-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.business-notes article { background: white; border: 1px solid var(--line); padding: 1.4rem; border-radius: .8rem; }
+.business-notes h3 { font-size: 2rem; }
+.phrase { background: #f1f5f9; padding: .6rem .8rem; border-radius: .4rem; font-size: .85rem; margin: 0; }
+@media (min-width: 768px) {
+  #destinations .story-post { display: grid; grid-template-columns: .8fr 1fr; }
+  #destinations .story-cover, #destinations .story-photo { height: 100%; min-height: 255px; }
+}
+@media (max-width: 767px) {
+  .business-notes { grid-template-columns: 1fr; }
+  .downloads li { grid-template-columns: 48px 1fr; align-items: start; padding: .9rem; gap: .55rem .8rem; }
+  .downloads img { width: 48px; height: 48px; }
+  .download-actions { grid-column: 1 / -1; max-width: none; }
+}
 @media print {
+  .chapter-bar { position: static; background: white; }
+  .chapter-inner a, #more-stories, #route-map-panel { display: none !important; }
+  .story-post[hidden] { display: block !important; }
+  .story-cover { display: none; }
+  .feed-body { padding-block: .7rem; }
   @page { margin: 14mm; }
   html, body { background: white !important; color: black !important; font-size: 10pt; }
   .container { max-width: none !important; padding-inline: 0; }

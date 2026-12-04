@@ -1,12 +1,13 @@
 <section class="section itinerary" id="itinerary" aria-labelledby="itinerary-title">
-  <div class="container">
-    <div class="section-heading"><p class="eyebrow">Route map</p><h2 id="itinerary-title">Connect the places you love.</h2><p>Rail links Chongqing, Zhangjiajie and Furong. Add the mountain roads of western Hubei if you want to reach the canyon. Choose a map view to see how the stops fit together.</p></div>
+  {{ partial "chapter.html" (dict "id" "itinerary-title" "title" "Travel connections") }}
+  <div class="container feed-body">
+    <p class="feed-lede">Rail links Chongqing, Zhangjiajie and Furong. Add the mountain roads of western Hubei if you want to reach the canyon. Open a connection for station names, booking links and sourced travel times.</p>
     <div class="route-tabs d-flex flex-wrap gap-2 mb-4" aria-label="Choose connections to show">
       <button type="button" class="btn btn-primary" data-route="full" aria-pressed="true">Rail &amp; mountain roads</button>
       <button type="button" class="btn btn-outline-primary" data-route="relaxed" aria-pressed="false">Chongqing &amp; Hunan by rail</button>
     </div>
     <div class="row g-4">
-      <div class="col-lg-6">
+      <div class="col-12">
         <p data-itinerary="full">For a one-way journey, continue from Furong to Rongmei by car, visit Pingshan Canyon and travel onward from Enshi.</p>
         <p data-itinerary="relaxed" hidden>Stay longer in Chongqing and Wulingyuan. Furong makes an optional side trip from Zhangjiajie West. Check the return train before setting off.</p>
         <div class="trip-timeline">
@@ -24,9 +25,9 @@
         {{ end }}
         </div>
       </div>
-      <div class="col-lg-6">
-        <aside id="route-map-panel" class="map-panel">
-          <h3>Destination map</h3>
+      <div class="col-12">
+        <details id="route-map-panel" class="map-panel">
+          <summary>View all connections on a map</summary>
           <p>Pick a stop or a line for travel details.</p>
           <div class="map-actions" aria-label="Map views">
             <button type="button" data-map-view="route" aria-pressed="true">All stops</button>
@@ -39,7 +40,7 @@
           <div id="route-map" data-rivers="{{ "assets/rivers.geojson" | relURL }}" data-road="{{ "assets/roads.json" | relURL }}" role="region" aria-label="Interactive map with route stops and hiking locations"></div>
           <p class="map-key"><span class="key-line"></span> Rail <span class="key-line road"></span> Road <span class="key-dot"></span> Sight or station</p>
           <p class="map-note">Pins are approximate WGS84 locations. Follow the AMap place links for entrances and directions. Rail lines show connections. Switch layers for OpenStreetMap street detail where available.</p>
-        </aside>
+        </details>
       </div>
     </div>
   </div>

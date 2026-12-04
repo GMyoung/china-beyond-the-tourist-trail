@@ -1,0 +1,20 @@
+<article id="{{ .id }}" class="story-post">
+  <div class="story-cover">{{ partial "photo.html" (dict "id" .photo "gallery" .gallery "class" "story-photo" "label" true) }}</div>
+  <div class="story-copy">
+    <p class="post-meta">{{ .name }} · {{ .theme }}</p>
+    <h3>{{ .title }}</h3><p>{{ .intro }}</p>
+    {{ if eq .id "chongqing" }}
+      <ol class="walk-stops">
+      {{ range hugo.Data.citywalk }}<li><strong>{{ .name }}</strong><p>{{ .body }}</p><a href="{{ partial "amap.html" (printf "重庆%s" .zh) }}"><span lang="zh-Hans">{{ .zh }}</span> · Open in AMap ↗</a></li>{{ end }}
+      </ol>
+      <p class="walk-credit">Half-day loop from 旺旺小仙贝’s travel note. <a href="https://www.xiaohongshu.com/explore/69ab9a9a000000001a027b92">RedNote ↗</a> · <a href="https://post.smzdm.com/p/axkwwkq3/">Public copy ↗</a></p>
+      <details class="walk-alternative"><summary>Another walk for street art and food</summary>
+        <p>Start on <a href="{{ partial "amap.html" "重庆黄桷坪涂鸦一条街" }}">Huangjueping Graffiti Street ↗</a> and look for the murals beside the old art school. Stop for douhua rice, then walk to <a href="{{ partial "amap.html" "重庆黄桷坪交通茶馆" }}">Jiaotong Teahouse ↗</a>. Ask before photographing people at the tables.</p>
+        <a href="https://www.bilibili.com/video/BV1tM4y1h7Zg/">Watch 阿星探店 visit these stops on Bilibili ↗</a>
+      </details>
+    {{ else }}
+      {{ range .notes }}<p>{{ . }}</p>{{ end }}
+      <div class="story-links"><a href="{{ partial "amap.html" .mapName }}">Find {{ .start }} in AMap ↗</a><button type="button" class="text-button" data-transport="{{ .transport }}">Getting there ↗</button></div>
+    {{ end }}
+  </div>
+</article>
