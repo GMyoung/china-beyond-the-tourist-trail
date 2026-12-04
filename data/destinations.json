@@ -13,7 +13,20 @@
     "transport": "pipa",
     "sources": [
       "walk"
-    ]
+    ],
+    "zh": "重庆",
+    "strip": [
+      "chongqing",
+      "huangge-view",
+      "huangjueya"
+    ],
+    "nearby": [
+      "huangge",
+      "laojun",
+      "huangjueping",
+      "teahouse"
+    ],
+    "gem": "pipa"
   },
   {
     "id": "zhangjiajie",
@@ -32,6 +45,16 @@
     "transport": "park",
     "sources": [
       "park"
+    ],
+    "zh": "张家界",
+    "leg": "rail-cq",
+    "legKind": "rail",
+    "strip": [
+      "zhangjiajie",
+      "golden-whip"
+    ],
+    "nearby": [
+      "yangjiajie"
     ]
   },
   {
@@ -51,6 +74,12 @@
     "transport": "rail-furong",
     "sources": [
       "furong"
+    ],
+    "zh": "芙蓉镇",
+    "leg": "rail-furong",
+    "legKind": "rail",
+    "strip": [
+      "furong-morning"
     ]
   },
   {
@@ -70,7 +99,10 @@
     "transport": "furong-hefeng",
     "sources": [
       "canyon"
-    ]
+    ],
+    "zh": "鹤峰",
+    "leg": "furong-hefeng",
+    "legKind": "road"
   },
   {
     "id": "pingshan",
@@ -89,7 +121,14 @@
     "transport": "canyon",
     "sources": [
       "canyon"
-    ]
+    ],
+    "zh": "屏山峡谷",
+    "leg": "canyon",
+    "legKind": "boat",
+    "strip": [
+      "pingshan"
+    ],
+    "gem": "pingshan"
   },
   {
     "id": "dunhuang",
@@ -109,6 +148,7 @@
     "sources": [
       "dunes",
       "caves"
-    ]
+    ],
+    "zh": "敦煌"
   }
 ]

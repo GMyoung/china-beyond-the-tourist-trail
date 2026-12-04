@@ -1,0 +1,73 @@
+{{ $d := .d }}{{ $photo := index hugo.Data.photos $d.photo }}
+<section class="stop" id="{{ $d.id }}" data-stop="{{ $d.id }}" data-now="{{ $d.name }}" aria-labelledby="t-{{ $d.id }}">
+  <div class="stage" data-scene="pin">
+    <img class="stage-photo" src="{{ $photo.path | relURL }}" alt="{{ $photo.caption }}" loading="lazy" decoding="async">
+    <div class="stage-shade" aria-hidden="true"></div>
+    <div class="stage-copy">
+      <p class="stage-label">{{ .label }} <i></i> {{ $d.theme }}</p>
+      <h2 id="t-{{ $d.id }}">{{ $d.name }}</h2>
+    </div>
+    <p class="stage-zh" lang="zh-Hans" aria-hidden="true">{{ $d.zh }}</p>
+    <a class="photo-credit" href="{{ $photo.source }}">Photo · {{ index (split $photo.author "\n") 0 }} ↗</a>
+  </div>
+
+  <div class="panel stop-body">
+    <p class="lede rise">{{ $d.intro }}</p>
+    {{ with $d.gem }}{{ with index (where hugo.Data.gems "id" .) 0 }}{{ if .time }}<p class="fact rise">{{ .time }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a></p>{{ end }}{{ end }}{{ end }}
+
+    <div class="chips rise">
+      <a class="chip solid" href="{{ partial "amap.html" $d.mapName }}">{{ partial "icon.html" "pin" }} AMap</a>
+      <button class="chip" type="button" data-open="sheet-trip" data-place="{{ $d.id }}">{{ partial "icon.html" "compass" }} Getting here &amp; tips</button>
+      <button class="chip" type="button" data-bigname="{{ $d.mapName }}" data-en="{{ $d.start }}"><span lang="zh-Hans" class="chip-zh">文</span> Show name</button>
+    </div>
+
+    {{ if eq $d.id "chongqing" }}
+    <ol class="walk">
+      {{ range $i, $s := hugo.Data.citywalk }}
+      <li class="rise" style="--i:{{ $i }}">
+        <a href="{{ partial "amap.html" (printf "重庆%s" .zh) }}"><strong>{{ .name }}</strong><span lang="zh-Hans">{{ .zh }} ↗</span></a>
+        <p>{{ .body }}</p>
+      </li>
+      {{ end }}
+    </ol>
+    {{ end }}
+
+    {{ with $d.strip }}
+    <div class="snap strip{{ if eq (len .) 1 }} single{{ end }}">
+      {{ range . }}{{ $id := . }}{{ with index hugo.Data.photos . }}
+      <button class="shot rise" type="button" data-group="{{ $d.id }}" data-credit="{{ .source }}" data-author="{{ index (split .author "\n") 0 }}" aria-label="Open photo: {{ .caption }}">
+        <img src="{{ .path | relURL }}" alt="{{ .caption }}" loading="lazy" decoding="async">
+        <span>{{ .caption }}</span>
+      </button>
+      {{ end }}{{ end }}
+    </div>
+    {{ end }}
+
+    {{ with $d.nearby }}
+    <h3 class="sub rise">Also nearby</h3>
+    <div class="snap gems">
+      {{ range $i, $id := . }}{{ $g := index (where hugo.Data.gems "id" $id) 0 }}{{ $place := index (where hugo.Data.map "id" $id) 0 }}{{ $p := index hugo.Data.photos $id }}
+      <article class="gem rise" style="--i:{{ $i }}">
+        <button class="shot" type="button" data-group="{{ $d.id }}" data-credit="{{ $p.source }}" data-author="{{ index (split $p.author "\n") 0 }}" aria-label="Open photo: {{ $p.caption }}">
+          <img src="{{ $p.path | relURL }}" alt="{{ $p.caption }}" loading="lazy" decoding="async">
+        </button>
+        <div class="gem-copy">
+          <small>{{ $g.crowd }}</small>
+          <h4>{{ $g.name }}</h4>
+          <p>{{ $g.why }}</p>
+          <div class="links"><a href="{{ partial "amap.html" $place.zh }}">AMap ↗</a><a href="{{ $g.source }}">Source ↗</a></div>
+        </div>
+      </article>
+      {{ end }}
+    </div>
+    {{ end }}
+
+    <details class="fold">
+      <summary>Sources</summary>
+      {{ range $d.sources }}{{ partial "source-note.html" . }}{{ end }}
+      {{ if eq $d.id "chongqing" }}{{ range slice "art" "trail" "temple" }}{{ partial "source-note.html" . }}{{ end }}{{ end }}
+    </details>
+
+    {{ partial "memo.html" $d }}
+  </div>
+</section>

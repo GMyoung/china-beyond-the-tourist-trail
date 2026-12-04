@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <p class="footer-sign"><span class="seal" lang="zh-Hans" aria-hidden="true">中</span> Made by Harvey Yang for {{ site.Params.recipient }}. Checked {{ site.Params.reviewed }}.</p>
+    <p class="footer-note">Train times, entry rules and opening details change. Check 12306 and the official pages linked in this guide before you book.</p>
+    <details class="fold" id="photo-credits">
+      <summary>Photography and app artwork credits</summary>
+      <p>Destination photos are resized for the web and cropped on screen, including the Zhangjiajie link preview. Huangge and Huangjueya photos are licensed for noncommercial use.</p>
+      <ul>{{ range hugo.Data.photos }}<li><a href="{{ .source }}">{{ .caption }}</a> · {{ .author }} · <a href="{{ .licenseUrl }}">{{ .license }}</a></li>{{ end }}</ul>
+      <p>App icons identify their respective products and come from the official App Store listings linked in the app list.</p>
+    </details>
+    <a class="chip light" href="#top">Back to the top ↑</a>
+  </div>
+</footer>

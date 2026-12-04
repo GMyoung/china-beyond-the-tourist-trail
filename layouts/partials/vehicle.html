@@ -1,0 +1,7 @@
+{{- if eq . "rail" -}}
+<svg class="vehicle v-rail" viewBox="0 0 220 34" aria-hidden="true"><path class="v-body" d="M2 28V10c0-4 3-7 7-7h150c24 0 44 9 57 21 2 2 1 4-2 4Z"/><path class="v-glass" d="M14 10h10v7H14Zm16 0h10v7H30Zm16 0h10v7H46Zm16 0h10v7H62Zm16 0h10v7H78Zm16 0h10v7H94Zm16 0h10v7h-10Zm16 0h10v7h-10Zm16 0h10v7h-10Zm20 0h8c9 1 16 4 22 8h-30Z"/><path class="v-line" d="M2 22h206"/><path class="v-under" d="M10 28h196v3H10Z"/></svg>
+{{- else if eq . "road" -}}
+<svg class="vehicle v-road" viewBox="0 0 84 34" aria-hidden="true"><path class="v-body" d="M4 26v-7c0-2 1-3 3-3l9-1 8-9c1-1 3-2 5-2h22c3 0 5 1 7 3l8 8 10 2c3 1 4 2 4 5v4Z"/><path class="v-glass" d="M27 8h11v7H21Zm15 0h10l6 7H42Z"/><circle class="v-wheel" cx="22" cy="27" r="6"/><circle class="v-wheel" cx="62" cy="27" r="6"/></svg>
+{{- else -}}
+<svg class="vehicle v-boat" viewBox="0 0 110 40" aria-hidden="true"><path class="v-body" d="M4 22h102c-5 9-13 13-24 13H26C15 35 8 31 4 22Z"/><path class="v-glass" d="M34 8h42l6 14H28Z"/><path class="v-line" d="M30 14h50"/></svg>
+{{- end -}}

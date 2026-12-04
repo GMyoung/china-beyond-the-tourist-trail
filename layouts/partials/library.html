@@ -1,0 +1,22 @@
+<section class="library" id="library" data-now="Reading list" aria-labelledby="library-title">
+  <div class="library-inner">
+    <p class="eyebrow rise">Reading list</p>
+    <h2 id="library-title" class="rise">Where these ideas came from</h2>
+    <p class="rise">Local writers, video makers and official pages behind this guide. Most are in Chinese, with a translation link where it helps.</p>
+    {{ range hugo.Data.guides }}
+    <details class="fold">
+      <summary>{{ .platform }} <span>{{ len .links }}</span></summary>
+      {{ $platform := .platform }}
+      {{ range .links }}
+      <div class="source-note">
+        <a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a>
+        {{ with .original }}<cite lang="zh-Hans">{{ . }}</cite>{{ end }}
+        <p>{{ .summary }}</p>
+        {{ with .mirror }}<a class="translation-link" href="{{ . }}">Read the public copy on SMZDM ↗</a>{{ end }}
+        {{ if and .original (ne $platform "Bilibili") }}{{ partial "translate-page.html" (.mirror | default .url) }}{{ end }}
+      </div>
+      {{ end }}
+    </details>
+    {{ end }}
+  </div>
+</section>

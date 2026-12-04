@@ -1,0 +1,19 @@
+<section class="trips" id="trips" data-now="Ways to go" aria-labelledby="trips-title">
+  <div class="trips-head">
+    <p class="eyebrow rise">Short on days?</p>
+    <h2 id="trips-title" class="rise">Four ways to do it</h2>
+  </div>
+  <div class="snap trip-row">
+    {{ range $i, $t := hugo.Data.trips }}
+    <a class="trip-card rise" href="#{{ if eq .target "itinerary" }}chongqing{{ else }}{{ .target }}{{ end }}" style="--i:{{ $i }}">
+      {{ with index hugo.Data.photos .photo }}<img loading="lazy" decoding="async" src="{{ .path | relURL }}" alt="{{ .caption }}">{{ end }}
+      <span class="trip-copy">
+        <small>{{ .route }}</small>
+        <strong>{{ .title }}</strong>
+        <span>{{ .why }}</span>
+        <em>{{ .tradeoff }}</em>
+      </span>
+    </a>
+    {{ end }}
+  </div>
+</section>

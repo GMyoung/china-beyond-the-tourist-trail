@@ -8,28 +8,3 @@ enableRobotsTXT = true
 recipient = "Leslie Aguilar"
 description = "Made by Harvey Yang for Leslie Aguilar."
 reviewed = "December 4, 2026"
-
-[[menus.main]]
-name = "City Walk"
-url = "#explore"
-weight = 10
-[[menus.main]]
-name = "Apps"
-url = "#apps"
-weight = 20
-[[menus.main]]
-name = "Destinations"
-url = "#destinations"
-weight = 30
-[[menus.main]]
-name = "Checklist"
-url = "#checklist"
-weight = 40
-[[menus.main]]
-name = "Local Guides"
-url = "#local-guides"
-weight = 50
-[[menus.main]]
-name = "Business"
-url = "#business"
-weight = 60

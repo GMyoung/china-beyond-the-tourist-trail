@@ -1,0 +1,29 @@
+{{ $dest := first 5 hugo.Data.destinations }}
+{{ $pts := slice (dict "x" 64 "y" 62 "lx" 86 "ly" 58 "a" "start") (dict "x" 296 "y" 196 "lx" 274 "ly" 192 "a" "end") (dict "x" 78 "y" 334 "lx" 100 "ly" 330 "a" "start") (dict "x" 288 "y" 456 "lx" 266 "ly" 452 "a" "end") (dict "x" 176 "y" 556 "lx" 196 "ly" 584 "a" "start") }}
+{{ $modes := slice (dict "x" 214 "y" 74 "t" "high-speed rail") (dict "x" 150 "y" 262 "t" "rail, then a taxi") (dict "x" 216 "y" 388 "t" "mountain road by car") (dict "x" 262 "y" 520 "t" "car and boat") }}
+<section class="route" id="route" data-scene="route" data-now="The route" aria-labelledby="route-title">
+  <div class="route-head">
+    <p class="eyebrow rise">The route</p>
+    <h2 id="route-title" class="rise">One line, five stops</h2>
+    <p class="rise">Tap a stop to jump there, or keep scrolling and the page takes you along the line.</p>
+  </div>
+  <svg class="route-map" viewBox="0 0 360 680" role="img" aria-label="Route from Chongqing to Zhangjiajie, Furong, Hefeng and Pingshan Canyon, then on to Enshi">
+    <path class="route-base" d="M64 62C190 34 304 96 296 196S54 226 78 334s218 14 210 122-54 96-112 100-92 34-108 76"/>
+    <path id="route-line" class="route-line" pathLength="1" d="M64 62C190 34 304 96 296 196S54 226 78 334s218 14 210 122-54 96-112 100-92 34-108 76"/>
+    {{ range $modes }}<text class="route-mode" x="{{ .x }}" y="{{ .y }}">{{ .t }}</text>{{ end }}
+    {{ range $i, $d := $dest }}{{ $p := index $pts $i }}
+    <a class="route-stop" href="#{{ $d.id }}" data-x="{{ $p.x }}" data-y="{{ $p.y }}">
+      <circle class="route-halo" cx="{{ $p.x }}" cy="{{ $p.y }}" r="15"/>
+      <circle class="route-dot" cx="{{ $p.x }}" cy="{{ $p.y }}" r="11"/>
+      <text class="route-num" x="{{ $p.x }}" y="{{ add $p.y 4 }}">{{ add $i 1 }}</text>
+      <text class="route-name" x="{{ $p.lx }}" y="{{ $p.ly }}" text-anchor="{{ $p.a }}">{{ $d.name }}</text>
+      <text class="route-zh" lang="zh-Hans" x="{{ $p.lx }}" y="{{ add $p.ly 19 }}" text-anchor="{{ $p.a }}">{{ $d.zh }} · {{ $d.theme }}</text>
+    </a>{{ end }}
+    <g class="route-stop route-end" data-x="68" data-y="632">
+      <circle class="route-dot" cx="68" cy="632" r="6"/>
+      <text class="route-name small" x="86" y="630">Enshi</text>
+      <text class="route-zh" lang="zh-Hans" x="86" y="647">恩施 · train or flight onward</text>
+    </g>
+    <g id="route-you" class="route-you" aria-hidden="true"><circle r="12"/><circle r="5"/></g>
+  </svg>
+</section>

@@ -1,45 +1,73 @@
 {{ define "main" }}
-<!-- Cover structure adapted from siyuan-yuan/suzhou, index.html at ea730fd (MIT). -->
-<header class="hero-bg banner" id="overview" aria-labelledby="hero-title">
-  {{ with index hugo.Data.photos "zhangjiajie" }}
-  <img class="hero-photo" src="{{ .path | relURL }}" alt="{{ .caption }}" fetchpriority="high" decoding="async">
-  {{ end }}
-  <div class="hero-shade"></div>
-  <div class="container cover-content position-relative">
-    <h1 id="hero-title">{{ site.Title }}</h1>
-    <p class="cover-byline">
-      {{ with site.Params.recipient }}<span class="dedication-recipient"><em>For</em> {{ . }}</span>{{ end }}
-      <span class="dedication-author">Made by Harvey Yang</span>
-    </p>
-    <div class="hero-actions">
-      <a class="cover-icon" href="#explore" aria-label="Explore" title="Explore">{{ partial "icon.html" "down" }}</a>
-      <button class="cover-icon" type="button" data-share aria-label="Copy link" title="Copy link">{{ partial "icon.html" "share" }}</button>
+{{ $dest := hugo.Data.destinations }}
+{{ $first := index (split site.Params.recipient " ") 0 }}
+<div class="opening">
+  <header class="cover" id="top" data-scene="pin" data-now="{{ site.Title }}" aria-labelledby="cover-title">
+    {{ with index hugo.Data.photos "zhangjiajie" }}
+    <div class="cover-zoom"><img class="cover-photo" src="{{ .path | relURL }}" alt="{{ .caption }}" fetchpriority="high" decoding="async"></div>
+    {{ end }}
+    <div class="mist mist-a" aria-hidden="true"></div>
+    <div class="mist mist-b" aria-hidden="true"></div>
+    <div class="cover-shade" aria-hidden="true"></div>
+    <div class="cover-copy">
+      <p class="cover-zh" lang="zh-Hans" aria-hidden="true">中国<i>旅</i></p>
+      <h1 id="cover-title" aria-label="{{ site.Title }}">{{ range $i, $c := split site.Title "" }}<span aria-hidden="true" style="--i:{{ $i }}">{{ $c }}</span>{{ end }}</h1>
+      <p class="cover-for"><em>For</em> {{ site.Params.recipient }}</p>
+      <p class="cover-by">Made by Harvey Yang</p>
     </div>
-    <p id="share-status" class="share-status" role="status"></p>
-  </div>
+    <a class="scroll-cue" href="#welcome"><span>Scroll to set off</span>{{ partial "icon.html" "down" }}</a>
+    {{ with index hugo.Data.photos "zhangjiajie" }}<a class="photo-credit" href="{{ .source }}">Photo · {{ .author }} ↗</a>{{ end }}
+  </header>
 
-</header>
+  <section class="panel welcome" id="welcome" data-now="How it works" aria-labelledby="welcome-title">
+    <p class="eyebrow rise">How this guide works</p>
+    <h2 id="welcome-title" class="rise">Scroll the route.<br>Keep the trip.</h2>
+    <p class="lede rise">Five stops from Chongqing to a canyon in Hubei, in the order you would travel them. When you get somewhere, stamp it and add a photo, a selfie, what you ate or a few words. It all stays on this phone, so by the end the guide is your travel journal.</p>
+    <div class="quick">
+      <button class="quick-card rise" type="button" data-open="sheet-prepare" style="--i:0">
+        <span class="quick-icon">{{ partial "icon.html" "check" }}</span>
+        <strong>Before you fly</strong>
+        <span>Checklist, apps to download, entry and payments.</span>
+        <em><b data-count="checks">0</b> of <b data-count="checks-total">16</b> ready</em>
+      </button>
+      <button class="quick-card rise" type="button" data-open="sheet-trip" style="--i:1">
+        <span class="quick-icon">{{ partial "icon.html" "compass" }}</span>
+        <strong>On the trip</strong>
+        <span>Chinese names for drivers, how to get to each stop, what to know there.</span>
+        <em>Opens at the stop you are reading</em>
+      </button>
+      <button class="quick-card rise" type="button" data-jump="journal" style="--i:2">
+        <span class="quick-icon">{{ partial "icon.html" "camera" }}</span>
+        <strong>{{ $first }}’s journal</strong>
+        <span>Photos, selfies, meals and notes, saved as you go.</span>
+        <em><b data-count="moments">0</b> moments · <b data-count="stamps">0</b> of {{ len $dest }} stamps</em>
+      </button>
+    </div>
+    <p class="hint rise">These three are always one tap away in the bar at the bottom of the screen.</p>
+  </section>
+</div>
 
-<section id="explore" class="feed-section" aria-labelledby="walk-title">
-  {{ partial "chapter.html" (dict "id" "walk-title" "title" "City walk") }}
-  <div class="container feed-body">{{ partial "destination-post.html" (index hugo.Data.destinations 0) }}</div>
-</section>
-{{ partial "apps.html" . }}
-{{ partial "landscape-break.html" (dict "photo" "golden-whip" "place" "Golden Whip Stream, Zhangjiajie" "original" "金鞭溪") }}
-<section id="destinations" class="feed-section" aria-labelledby="destination-title">
-  {{ partial "chapter.html" (dict "id" "destination-title" "title" "Destinations") }}
-  <div class="container feed-body">
-    {{ range after 1 hugo.Data.destinations }}{{ partial "destination-post.html" . }}{{ end }}
-    <button id="more-stories" class="btn btn-outline-primary" type="button" hidden>More ↓</button>
+{{ partial "route.html" . }}
+{{ partial "trips.html" . }}
+
+{{ range $i, $d := first 5 $dest }}
+  {{ with $d.leg }}{{ partial "leg.html" (dict "d" $d "n" $i) }}{{ end }}
+  {{ partial "stop.html" (dict "d" $d "label" (printf "Stop %02d" (add $i 1))) }}
+{{ end }}
+
+{{ $far := index $dest 5 }}
+<section class="leg leg-sand" data-scene="pass" data-now="Another trip">
+  <div class="hills far" aria-hidden="true"></div>
+  <div class="hills mid" aria-hidden="true"></div>
+  <div class="hills near" aria-hidden="true"></div>
+  <div class="leg-copy">
+    <p class="eyebrow rise">For another trip</p>
+    <h3 class="rise">Far to the northwest, the Silk Road</h3>
+    <p class="leg-time rise">{{ index $far.notes 1 }}</p>
   </div>
 </section>
-{{ partial "gems.html" . }}
-{{ partial "landscape-break.html" (dict "photo" "furong" "place" "Furong Ancient Town, Hunan" "original" "芙蓉镇") }}
-{{ partial "itinerary.html" . }}
-{{ partial "essentials.html" . }}
-{{ partial "checklist.html" . }}
-{{ partial "guides.html" . }}
-{{ partial "business.html" . }}
-{{ partial "landscape-break.html" (dict "photo" "dunhuang" "place" "Dunhuang, Gansu" "original" "敦煌") }}
-{{ partial "trip-picks.html" . }}
+{{ partial "stop.html" (dict "d" $far "label" "Another trip") }}
+
+{{ partial "journal.html" (dict "first" $first) }}
+{{ partial "library.html" . }}
 {{ end }}

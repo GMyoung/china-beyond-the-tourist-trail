@@ -1,7 +1,0 @@
-{{- $photo := index hugo.Data.photos .id -}}
-{{- with $photo -}}
-  <button class="photo-trigger {{ $.class }}" type="button" data-gallery="{{ $.gallery | default $.id }}" data-photo="{{ $.id }}" aria-label="Open photo gallery: {{ .caption }}">
-    <img src="{{ .path | relURL }}" alt="{{ .caption }}" loading="lazy" decoding="async">
-    {{ if $.label }}<span class="gallery-label">{{ partial "icon.html" "photos" }}</span>{{ end }}
-  </button>
-{{- end -}}

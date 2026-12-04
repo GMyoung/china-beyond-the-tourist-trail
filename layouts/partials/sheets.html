@@ -1,0 +1,147 @@
+{{ $dest := hugo.Data.destinations }}
+<dialog class="sheet" id="sheet-route" aria-labelledby="sr-title">
+  <header class="sheet-head"><span class="grab" aria-hidden="true"></span><h2 id="sr-title">Jump to</h2><button class="icon-btn" type="button" data-close aria-label="Close">{{ partial "icon.html" "close" }}</button></header>
+  <div class="sheet-body">
+    <ol class="jump">
+      {{ range $i, $d := $dest }}
+      <li><a href="#{{ .id }}" data-jump-link>
+        {{ with index hugo.Data.photos .photo }}<img src="{{ .path | relURL }}" alt="" loading="lazy" decoding="async">{{ end }}
+        <span><small>{{ if lt $i 5 }}Stop {{ add $i 1 }}{{ else }}Another trip{{ end }} · {{ .theme }}</small><strong>{{ .name }}</strong></span>
+        <b class="jump-zh" lang="zh-Hans" data-visited-mark="{{ .id }}">{{ .zh }}</b>
+      </a></li>
+      {{ end }}
+    </ol>
+    <div class="chips">
+      <a class="chip" href="#route" data-jump-link>The route</a>
+      <a class="chip" href="#journal" data-jump-link>Journal</a>
+      <a class="chip" href="#library" data-jump-link>Reading list</a>
+      <a class="chip" href="#top" data-jump-link>Cover</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-prepare" aria-labelledby="sp-title">
+  <header class="sheet-head"><span class="grab" aria-hidden="true"></span><h2 id="sp-title">Before you fly</h2><button class="icon-btn" type="button" data-close aria-label="Close">{{ partial "icon.html" "close" }}</button></header>
+  <div class="seg" role="tablist" aria-label="Preparation">
+    <button type="button" role="tab" aria-selected="true" data-seg="check">Checklist</button>
+    <button type="button" role="tab" aria-selected="false" data-seg="apps">Apps</button>
+    <button type="button" role="tab" aria-selected="false" data-seg="entry">Entry &amp; money</button>
+  </div>
+  <div class="sheet-body">
+    <div data-seg-panel="check">
+      <div class="check-progress"><p id="check-count" aria-live="polite">0 of 16 ready</p><progress id="check-progress" value="0" max="16" aria-label="Checklist completion"></progress></div>
+      {{ range $group, $entry := hugo.Data.checklist }}
+      <fieldset class="checks"><legend>{{ index $entry 0 }}</legend>
+        {{ range $number, $text := index $entry 1 }}
+        <label><input type="checkbox" data-check="guide-{{ $group }}-{{ $number }}"><i aria-hidden="true"></i><span>{{ $text }}</span></label>
+        {{ end }}
+      </fieldset>
+      {{ end }}
+      <button type="button" class="chip" id="reset-checklist" disabled>Reset checklist</button>
+      <p id="storage-status" class="fine" role="status"></p>
+    </div>
+    <div data-seg-panel="apps" hidden>
+      {{ range $priority := slice "Essential" "Recommended" "Optional" }}
+      <h3 class="tier">{{ $priority }}</h3>
+      <ul class="apps">
+        {{ range where hugo.Data.apps "priority" $priority }}{{ $asset := index hugo.Data.appassets .id }}
+        <li id="app-{{ .id }}">
+          <img src="{{ $asset.path | relURL }}" alt="" width="52" height="52" loading="lazy">
+          <div><h4>{{ .name }}</h4><p>{{ .description }}</p>
+            <div class="links"><a href="{{ $asset.store }}" aria-label="Download {{ .name }} for iPhone">App Store ↗</a>{{ with $asset.android }}<a href="{{ . }}">Android ↗</a>{{ end }}<a href="{{ .url }}">Publisher ↗</a></div>
+          </div>
+        </li>{{ end }}
+      </ul>{{ end }}
+    </div>
+    <div data-seg-panel="entry" hidden>
+      <h3 class="tier">Entry</h3>
+      <div class="linklist"><a href="https://consular.mfa.gov.cn/VISA/">Chinese visa portal ↗</a><a href="https://www.nia.gov.cn/n741440/n741577/c1829939/content.html">Visa waiver FAQ · official Chinese and English text ↗</a><a href="https://en.nia.gov.cn/n147418/n147463/c183412/content.html">NIA transit rules ↗</a><a href="https://en.nia.gov.cn/n147418/n147463/c183412/part/194194.png">Eligible ports and areas ↗</a><a href="https://s.nia.gov.cn/ArrivalCardFillingPC/">Official arrival card ↗</a><a href="https://en.nia.gov.cn/n147418/n147463/c191530/content.html">Arrival-card guidance ↗</a></div>
+      <h3 class="tier">Payments</h3>
+      <div class="linklist"><a href="https://english.shanghai.gov.cn/en-Individuals-BankingandPayments-Payments/20260920/4fc94c2f0e6b47e7939969415e5feb04.html">Official wallet setup ↗</a><a href="https://english.www.gov.cn/news/202404/11/content_WS6617c858c6d0868f4e8e5f4d.html">People’s Bank payment guide ↗</a></div>
+      <h3 class="tier">Internet &amp; SIMs</h3>
+      <div class="linklist"><a href="https://www.gov.uk/foreign-travel-advice/china/safety-and-security#internet-access">Internet access guidance ↗</a><a href="https://en.nia.gov.cn/n147428/n147498/n147775/n147920/c159192/part/159200.pdf#page=11">NIA SIM registration guidance ↗</a><a href="https://en.greatfire.org/domain/github.io">GitHub Pages network measurements ↗</a></div>
+      <h3 class="tier">Bookings</h3>
+      <div class="linklist"><a href="https://www.12306.cn/en/faq.html?item=1">Railway passport FAQ ↗</a><a href="https://www.hfpsly.com/intro/14.html">Pingshan visitor information ↗</a>{{ partial "translate-page.html" "https://www.hfpsly.com/intro/14.html" }}</div>
+      <h3 class="tier">Business travel</h3>
+      <div class="linklist"><a href="https://consular.mfa.gov.cn/VISA/">Consular office ↗</a><a href="https://www.nia.gov.cn/n741440/n741577/c1829939/content.html">Visa waiver FAQ · English / 中文 ↗</a><a href="https://www.trip.com/guide/info/china-business-travel-guide.html">Trip.com · Receipts &amp; invoices ↗</a></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-trip" aria-labelledby="st-title">
+  <header class="sheet-head"><span class="grab" aria-hidden="true"></span><h2 id="st-title">On the trip</h2><button class="icon-btn" type="button" data-close aria-label="Close">{{ partial "icon.html" "close" }}</button></header>
+  <div class="seg scroll" role="tablist" aria-label="Choose a stop">
+    {{ range $i, $d := $dest }}<button type="button" role="tab" aria-selected="{{ if eq $i 0 }}true{{ else }}false{{ end }}" data-trip="{{ .id }}">{{ .name }}</button>{{ end }}
+  </div>
+  <div class="sheet-body">
+    {{ range $i, $d := $dest }}
+    <section data-trip-panel="{{ .id }}"{{ if ne $i 0 }} hidden{{ end }}>
+      <button class="namecard" type="button" data-bigname="{{ .mapName }}" data-en="{{ .start }}">
+        <small>Show this to a driver · tap to enlarge</small>
+        <span lang="zh-Hans">{{ .mapName }}</span>
+        <em>{{ .start }}</em>
+      </button>
+      <div class="chips">
+        <a class="chip solid" href="{{ partial "amap.html" .mapName }}">{{ partial "icon.html" "pin" }} Open in AMap</a>
+        <button class="chip" type="button" data-compose="photo" data-place="{{ .id }}">{{ partial "icon.html" "camera" }} Add a moment</button>
+      </div>
+      {{ if eq .id "chongqing" }}
+      <h3 class="tier">The walk, in order</h3>
+      <ol class="walk compact">
+        {{ range hugo.Data.citywalk }}<li><a href="{{ partial "amap.html" (printf "重庆%s" .zh) }}"><strong>{{ .name }}</strong><span lang="zh-Hans">{{ .zh }} ↗</span></a></li>{{ end }}
+      </ol>
+      {{ end }}
+      <h3 class="tier">Getting here</h3>
+      {{ with .leg }}{{ partial "transport.html" . }}{{ end }}
+      {{ if ne .transport .leg }}{{ partial "transport.html" .transport }}{{ end }}
+      {{ with .notes }}
+      <h3 class="tier">Good to know</h3>
+      <ul class="notes">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>
+      {{ end }}
+    </section>
+    {{ end }}
+  </div>
+</dialog>
+
+<dialog class="sheet" id="sheet-compose" aria-labelledby="sc-title">
+  <header class="sheet-head"><span class="grab" aria-hidden="true"></span><h2 id="sc-title">New moment</h2><button class="icon-btn" type="button" data-close aria-label="Close">{{ partial "icon.html" "close" }}</button></header>
+  <form class="sheet-body compose" id="compose-form">
+    <div class="kinds" role="radiogroup" aria-label="What are you adding?">
+      <label><input type="radio" name="kind" value="photo" checked><span>{{ partial "icon.html" "camera" }} Photo</span></label>
+      <label><input type="radio" name="kind" value="selfie"><span>{{ partial "icon.html" "selfie" }} Selfie</span></label>
+      <label><input type="radio" name="kind" value="food"><span>{{ partial "icon.html" "food" }} Food</span></label>
+      <label><input type="radio" name="kind" value="note"><span>{{ partial "icon.html" "note" }} Note</span></label>
+    </div>
+    <label class="field">Where
+      <select id="compose-place" name="place">
+        {{ range $dest }}<option value="{{ .id }}">{{ .name }} · {{ .zh }}</option>{{ end }}
+        <option value="elsewhere">Somewhere else</option>
+      </select>
+    </label>
+    <div class="thumbs" id="compose-thumbs">
+      <button class="thumb-add" type="button" id="compose-add">{{ partial "icon.html" "plus" }}<span>Add photos</span></button>
+    </div>
+    <label class="field">A few words
+      <textarea id="compose-text" name="text" rows="3" placeholder="What was it like?"></textarea>
+    </label>
+    <button class="chip solid big" type="submit" id="compose-save">Save to journal</button>
+    <p class="fine" id="compose-status" role="status">Saved on this phone only.</p>
+    <input type="file" id="pick-photo" accept="image/*" multiple hidden>
+    <input type="file" id="pick-selfie" accept="image/*" capture="user" hidden>
+  </form>
+</dialog>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photos">
+  <button class="icon-btn" type="button" data-close aria-label="Close photos">{{ partial "icon.html" "close" }}</button>
+  <div class="snap lightbox-row" id="lightbox-row"></div>
+  <p class="lightbox-count" id="lightbox-count" aria-live="polite"></p>
+</dialog>
+
+<dialog class="bigname" id="bigname" aria-label="Place name in Chinese">
+  <button class="icon-btn" type="button" data-close aria-label="Close">{{ partial "icon.html" "close" }}</button>
+  <p class="bigname-ask" lang="zh-Hans">请带我去这里</p>
+  <p class="bigname-zh" id="bigname-zh" lang="zh-Hans"></p>
+  <p class="bigname-en" id="bigname-en"></p>
+  <a class="chip solid" id="bigname-amap" href="#">{{ partial "icon.html" "pin" }} Open in AMap</a>
+</dialog>
+{{ range slice "share" "trash" "close" }}<template id="icon-{{ . }}">{{ partial "icon.html" . }}</template>{{ end }}

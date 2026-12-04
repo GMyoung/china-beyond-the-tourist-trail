@@ -1,0 +1,13 @@
+<div class="topbar" id="topbar">
+  <a class="seal" href="#top" aria-label="Back to the cover" lang="zh-Hans">中</a>
+  <span class="now" id="now" aria-hidden="true">{{ site.Title }}</span>
+  <button class="icon-btn" type="button" data-share aria-label="Share this guide">{{ partial "icon.html" "share" }}</button>
+  <span class="progress" id="progress" aria-hidden="true"></span>
+</div>
+<nav class="dock" id="dock" aria-label="Quick access">
+  <button type="button" data-open="sheet-route">{{ partial "icon.html" "route" }}<span>Route</span></button>
+  <button type="button" data-open="sheet-prepare">{{ partial "icon.html" "check" }}<span>Prepare</span><i class="dock-badge" data-count="checks-left" hidden></i></button>
+  <button type="button" data-open="sheet-trip">{{ partial "icon.html" "compass" }}<span>On the trip</span></button>
+  <button type="button" class="dock-add" data-compose="photo">{{ partial "icon.html" "camera" }}<span>Add</span></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

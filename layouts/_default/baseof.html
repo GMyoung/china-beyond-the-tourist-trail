@@ -1,10 +1,12 @@
-<!-- Guide layout uses the Suzhou two-day travel guide cover and timeline. See template credits. -->
 <!doctype html>
 <html lang="{{ site.Language.Locale | default "en" }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#16213e">
+  <meta name="theme-color" content="#0e1513">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="{{ site.Title }}">
   <title>{{ site.Title }}</title>
   <meta name="description" content="{{ site.Params.description }}">
   <meta property="og:title" content="{{ site.Title }}">
@@ -20,18 +22,16 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="{{ "assets/favicon.svg" | relURL }}" type="image/svg+xml">
   <link rel="preload" href="{{ "media/zhangjiajie.webp" | relURL }}" as="image">
-  <link rel="stylesheet" href="{{ "vendor/bootstrap.min.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "vendor/leaflet.css" | relURL }}">
+  <link rel="preload" href="{{ "vendor/instrument-serif.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="{{ "assets/guide.css" | relURL }}?v={{ readFile "static/assets/guide.css" | md5 | truncate 10 "" }}">
-  <script defer src="{{ "vendor/bootstrap.collapse.js" | relURL }}"></script>
-  <script defer src="{{ "vendor/leaflet.js" | relURL }}"></script>
   <script defer src="{{ "assets/guide.js" | relURL }}?v={{ readFile "static/assets/guide.js" | md5 | truncate 10 "" }}"></script>
 </head>
 <body>
-  <a href="#main" class="skip-link">Skip to guide</a>
-  {{ partial "essentials/header.html" . }}
+  <a href="#welcome" class="skip-link">Skip to guide</a>
+  {{ partial "chrome.html" . }}
   <main id="main">{{ block "main" . }}{{ end }}</main>
-  {{ partial "essentials/footer.html" . }}
-  {{ partial "dialogs.html" . }}
+  {{ partial "footer.html" . }}
+  {{ partial "sheets.html" . }}
 </body>
 </html>
