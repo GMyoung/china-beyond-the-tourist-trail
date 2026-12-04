@@ -5,17 +5,17 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 enableRobotsTXT = true
 
 [params]
-description = "Seven days of extraordinary landscapes, vibrant cities, ancient villages, and authentic local experiences."
+description = "Find a hillside teahouse in Chongqing, follow a stream through Zhangjiajie, or wander a waterfall village in Hunan. Where would you like to start?"
 reviewed = "December 4, 2026"
 
 [[menus.main]]
-name = "Overview"
-url = "#overview"
-weight = 10
-[[menus.main]]
-name = "Itinerary"
-url = "#itinerary"
+name = "Explore"
+url = "#explore"
 weight = 20
+[[menus.main]]
+name = "Route Map"
+url = "#itinerary"
+weight = 25
 [[menus.main]]
 name = "Hidden Gems"
 url = "#hidden-gems"

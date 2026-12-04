@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#243a2e">
+  <meta name="theme-color" content="#16213e">
   <title>{{ site.Title }}</title>
   <meta name="description" content="{{ site.Params.description }}">
   <meta property="og:title" content="{{ site.Title }}">
@@ -22,10 +22,10 @@
   <link rel="preload" href="{{ "media/zhangjiajie.webp" | relURL }}" as="image">
   <link rel="stylesheet" href="{{ "vendor/bootstrap.min.css" | relURL }}">
   <link rel="stylesheet" href="{{ "vendor/leaflet.css" | relURL }}">
-  <link rel="stylesheet" href="{{ "assets/guide.css" | relURL }}">
+  <link rel="stylesheet" href="{{ "assets/guide.css" | relURL }}?v={{ readFile "static/assets/guide.css" | md5 | truncate 10 "" }}">
   <script defer src="{{ "vendor/bootstrap.collapse.js" | relURL }}"></script>
   <script defer src="{{ "vendor/leaflet.js" | relURL }}"></script>
-  <script defer src="{{ "assets/guide.js" | relURL }}"></script>
+  <script defer src="{{ "assets/guide.js" | relURL }}?v={{ readFile "static/assets/guide.js" | md5 | truncate 10 "" }}"></script>
 </head>
 <body>
   <a href="#main" class="skip-link">Skip to guide</a>

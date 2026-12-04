@@ -6,7 +6,7 @@
       <div class="col"><article class="guide-group h-100">
         <h3>{{ .platform }}</h3>
         {{ range .links }}
-        <div class="guide-link"><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a>{{ with .original }}<span lang="zh-Hans" class="original">{{ . }}</span>{{ end }}<p>{{ .summary }}</p></div>
+        <div class="guide-link"><a href="{{ .url }}">{{ .title }} <span aria-hidden="true">↗</span></a>{{ with .original }}<span lang="zh-Hans" class="original">{{ . }}</span>{{ end }}<p>{{ .summary }}</p>{{ with .mirror }}<a href="{{ . }}">Read the public copy on SMZDM ↗</a>{{ end }}</div>
         {{ end }}
       </article></div>
       {{ end }}

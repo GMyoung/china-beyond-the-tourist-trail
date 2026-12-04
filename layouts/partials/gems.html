@@ -16,9 +16,10 @@
           <div class="card-body">
             <ul class="post-meta mb-2"><li>{{ .region }}</li></ul>
             <h3 class="h4 post-title">{{ .name }}</h3>
-            <p class="gem-time">{{ .time }} · {{ .crowd }}</p>
+            <p class="gem-time">{{ .crowd }}</p>
             <p>{{ .body }}</p>
             <p class="gem-why">{{ .why }}</p>
+            {{ if .time }}<p class="visit-note">{{ .time }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a></p>{{ end }}
             <div class="inline-links mt-auto"><a href="{{ partial "amap.html" $place.zh }}">AMap ↗<span class="visually-hidden"> for {{ .name }}</span></a><a href="{{ .source }}">Read more ↗<span class="visually-hidden"> about {{ .name }}</span></a></div>
           </div>
         </article>

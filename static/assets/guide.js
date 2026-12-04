@@ -9,6 +9,7 @@ const gallery = {
   chongqing: ["chongqing", "pipa", "huangge", "huangjueya", "laojun", "huangjueping", "teahouse"],
   zhangjiajie: ["zhangjiajie", "yuanjiajie", "golden-whip", "yangjiajie"],
   furong: ["furong", "furong-morning"],
+  furong: ["furong", "furong-station"],
   hubei: ["hefeng", "pingshan", "pingshan-water"],
   pingshan: ["pingshan", "pingshan-water"],
   huangge: ["huangge", "huangge-view", "huangjueya"]
@@ -21,9 +22,13 @@ function openTransport(id) {
   if (!info) return;
   document.querySelector("#transport-title").textContent = info.title;
   document.querySelector("#transport-mode").textContent = info.mode;
-  document.querySelector("#transport-time").textContent = info.time;
+  const time = document.querySelector("#transport-time");
+  time.hidden = !info.time;
+  time.textContent = info.time ?? "";
   document.querySelector("#transport-description").textContent = info.detail;
-  document.querySelector("#transport-source").href = info.url;
+  const source = document.querySelector("#transport-source");
+  source.href = info.url;
+  source.textContent = (info.sourceName ?? "Source") + " ↗";
   const action = document.querySelector("#transport-action");
   action.hidden = !info.action;
   if (info.action) action.href = info.action;
@@ -141,15 +146,16 @@ function makePopup(place) {
 function drawLeg(ids, key, kind) {
   const through = roadGeometry[key] ?? ids.map(coordinates);
   const rail = kind === "rail";
-  const options = { color: rail ? "#284a37" : "#a34e36", weight: 4, opacity: .92, dashArray: rail ? undefined : "7 6" };
+  const options = { color: rail ? "#047857" : "#b45309", weight: 4, opacity: .92, dashArray: rail ? undefined : "7 6" };
   const path = L.polyline(through, options).addTo(routeLayer);
-  const label = `${transport[key].title} · ${transport[key].time}`;
+  const label = [transport[key].title, transport[key].time].filter(Boolean).join(" · ");
   path.bindTooltip(label, { sticky: true });
   path.on("click", () => openTransport(key));
 }
 const detailViews = {
   city: ["chongqing", "pipa", "huangge", "laojun", "huangjueya", "huangjueping", "teahouse", "cqeast"],
   park: ["wulingyuan", "golden-whip", "yuanjiajie", "yangjiajie", "tianzi", "zjjwest"],
+  furong: ["furong", "furong-station"],
   hubei: ["hefeng", "pingshan", "enshi"],
   silk: ["dunhuang", "mogao", "silk-city"]
 };
@@ -181,7 +187,7 @@ function renderMap() {
       iconAnchor: numbered && place.id === "pingshan" ? [-4, 26] : undefined
     });
     if (numbered && place.id === "pingshan") {
-      L.circleMarker([place.lat, place.lng], { radius: 3, color: "#a34e36", fillOpacity: 1, interactive: false }).addTo(routeLayer);
+      L.circleMarker([place.lat, place.lng], { radius: 3, color: "#b45309", fillOpacity: 1, interactive: false }).addTo(routeLayer);
     }
     const marker = L.marker([place.lat, place.lng], { icon, title: place.name, alt: place.name })
       .bindPopup(() => makePopup(place), { maxWidth: 245 })
@@ -210,7 +216,7 @@ function initMap() {
     if (!response.ok) throw new Error("River data unavailable");
     return response.json();
   }).then(data => {
-    L.geoJSON(data, { style: { color: "#8faebb", weight: 1.45, opacity: .85 }, interactive: false }).addTo(riverLayer);
+    L.geoJSON(data, { style: { color: "#7ba9d0", weight: 1.45, opacity: .85 }, interactive: false }).addTo(riverLayer);
   }).catch(() => {});
   fetch(mapElement.dataset.road).then(response => {
     if (!response.ok) throw new Error("Road data unavailable");
@@ -273,7 +279,7 @@ navigation.addEventListener("click", event => {
 
 let closedBeforePrint = [];
 window.addEventListener("beforeprint", () => {
-  closedBeforePrint = [...document.querySelectorAll("[data-itinerary]:not([hidden]) details:not([open])")];
+  closedBeforePrint = [...document.querySelectorAll(".field-notes:not([open]), .timeline-stop:not([hidden]) details:not([open])")];
   for (const detail of closedBeforePrint) detail.open = true;
 });
 window.addEventListener("afterprint", () => {
