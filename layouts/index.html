@@ -6,13 +6,15 @@
   {{ end }}
   <div class="hero-shade"></div>
   <div class="container cover-content position-relative">
+    <h1 id="hero-title">{{ site.Title }}</h1>
     <p class="cover-byline">Made by Harvey Yang{{ with site.Params.recipient }} for {{ . }}{{ end }}</p>
-    <h1 id="hero-title" class="display-2 mb-3 text-shadow">China Beyond<br><em>the Tourist Trail</em></h1>
-    <p class="hero-subtitle">{{ site.Params.description }}</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="#explore">Read the guide <span aria-hidden="true">↓</span></a><a class="hero-secondary" href="#trip-picks">Which trip fits you?</a><button class="hero-secondary" type="button" data-share>Copy guide link <span aria-hidden="true">↗</span></button></div>
+    <div class="hero-actions">
+      <a class="cover-icon" href="#explore" aria-label="Explore" title="Explore">{{ partial "icon.html" "down" }}</a>
+      <button class="cover-icon" type="button" data-share aria-label="Copy link" title="Copy link">{{ partial "icon.html" "share" }}</button>
+    </div>
     <p id="share-status" class="share-status" role="status"></p>
   </div>
-  <p class="hero-caption">Zhangjiajie · Pillars below Tianzi Mountain</p>
+
 </header>
 
 <section id="explore" class="feed-section" aria-labelledby="walk-title">
@@ -22,10 +24,10 @@
 {{ partial "apps.html" . }}
 {{ partial "landscape-break.html" (dict "photo" "golden-whip" "place" "Golden Whip Stream, Zhangjiajie" "original" "金鞭溪") }}
 <section id="destinations" class="feed-section" aria-labelledby="destination-title">
-  {{ partial "chapter.html" (dict "id" "destination-title" "title" "Destination stories") }}
+  {{ partial "chapter.html" (dict "id" "destination-title" "title" "Destinations") }}
   <div class="container feed-body">
     {{ range after 1 hugo.Data.destinations }}{{ partial "destination-post.html" . }}{{ end }}
-    <button id="more-stories" class="btn btn-outline-primary" type="button" hidden>Read more destinations ↓</button>
+    <button id="more-stories" class="btn btn-outline-primary" type="button" hidden>More ↓</button>
   </div>
 </section>
 {{ partial "gems.html" . }}

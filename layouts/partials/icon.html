@@ -1,0 +1,6 @@
+<svg class="guide-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+  {{ if eq . "share" }}<path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>
+  {{ else if eq . "down" }}<path d="M12 4v16m-6-6 6 6 6-6"/>
+  {{ else if eq . "photos" }}<rect x="6" y="4" width="15" height="13" rx="2"/><path d="m7 14 4-4 3 3 2-2 4 4M3 8v11a1 1 0 0 0 1 1h13"/><circle cx="16" cy="8" r="1"/>
+  {{ end }}
+</svg>

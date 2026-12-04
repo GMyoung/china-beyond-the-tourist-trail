@@ -24,7 +24,6 @@ function openTransport(id) {
   const time = document.querySelector("#transport-time");
   time.hidden = !info.time;
   time.textContent = info.time ?? "";
-  document.querySelector("#transport-description").textContent = info.detail;
   const original = document.querySelector("#transport-original");
   original.hidden = !info.original;
   original.textContent = [info.english, info.original].filter(Boolean).join(" · ");
@@ -246,7 +245,6 @@ function switchItinerary(route) {
     button.classList.toggle("btn-primary", active);
     button.classList.toggle("btn-outline-primary", !active);
   }
-  for (const item of document.querySelectorAll("[data-itinerary]")) item.hidden = item.dataset.itinerary !== route;
   for (const item of document.querySelectorAll("[data-full-leg]")) item.hidden = route !== "full";
   switchMapView("route");
 }
@@ -277,7 +275,7 @@ navigation.addEventListener("click", event => {
 
 let closedBeforePrint = [];
 window.addEventListener("beforeprint", () => {
-  closedBeforePrint = [...document.querySelectorAll(".walk-alternative:not([open]), .timeline-stop:not([hidden]) details:not([open])")];
+  closedBeforePrint = [...document.querySelectorAll(".reference-fold:not([open]), .guide-group:not([open]), .trip-sources:not([open]), .timeline-stop:not([hidden]) details:not([open])")];
   for (const detail of closedBeforePrint) detail.open = true;
 });
 window.addEventListener("afterprint", () => {

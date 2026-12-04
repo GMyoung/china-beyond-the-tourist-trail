@@ -1,3 +1,3 @@
 ---
-title: China Beyond the Tourist Trail
+title: China
 ---

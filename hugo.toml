@@ -1,12 +1,12 @@
 baseURL = "https://gmyoung.github.io/china-beyond-the-tourist-trail/"
-title = "China Beyond the Tourist Trail"
+title = "China"
 locale = "en"
 disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 enableRobotsTXT = true
 
 [params]
 recipient = "Leslie Aguilar"
-description = "Find a hillside teahouse in Chongqing, follow a stream through Zhangjiajie, or wander a waterfall village in Hunan. Where would you like to start?"
+description = "Made by Harvey Yang for Leslie Aguilar."
 reviewed = "December 4, 2026"
 
 [[menus.main]]

@@ -4,7 +4,6 @@
     <p class="eyebrow" id="transport-mode"></p>
     <h2 id="transport-title"></h2>
     <p class="journey-time" id="transport-time"></p>
-    <p id="transport-description"></p>
     <p class="small" id="transport-original" hidden></p>
     <div class="inline-links"><a id="transport-source">Source ↗</a><a id="transport-action" hidden>Booking or operator ↗</a></div>
   </div>
@@ -21,8 +20,8 @@
 <dialog id="share-dialog" class="guide-dialog" aria-labelledby="share-title">
   <div class="dialog-inner">
     <form method="dialog"><button class="close-dialog" aria-label="Close share link">×</button></form>
-    <h2 id="share-title">Share the guide</h2>
-    <label for="share-url">Copy this link to send to a friend.</label>
+    <h2 id="share-title">Share</h2>
+    <label for="share-url">Link</label>
     <input id="share-url" type="url" class="form-control mt-2" readonly value="{{ .Permalink }}">
   </div>
 </dialog>

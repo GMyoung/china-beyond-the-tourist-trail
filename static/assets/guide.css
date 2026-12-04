@@ -389,6 +389,37 @@ a.translation-link { display: inline-block; margin-block: .4rem .1rem; font-size
   .landscape-break figcaption { left: 1.15rem; bottom: .9rem; }
   .landscape-break figcaption span { font-size: 1.25rem; }
 }
+/* A small signed cover, followed by photographs and their primary sources. */
+.hero-bg.banner { min-height: clamp(300px, 48vw, 550px); align-items: flex-end; padding-block: 2rem; }
+.banner .cover-content h1 { margin: 0 0 .2rem; font: 400 clamp(1.45rem, 2.4vw, 2rem)/1.1 var(--display); letter-spacing: 0; }
+.cover-content .cover-byline { margin: 0; font-size: .81rem; font-weight: 500; color: white; }
+.cover-byline::before { content: none; }
+.hero-bg.banner .hero-shade { background: linear-gradient(0deg, #16213ec9, #16213e39 34%, #16213e08 70%); }
+.cover-content .hero-actions { margin-top: .6rem; gap: .5rem; }
+.cover-icon { display: inline-grid; place-items: center; padding: 0; width: 44px; height: 44px; border: 1px solid #ffffff75; border-radius: 50%; background: #16213e66; color: white; }
+.cover-icon:hover { background: #16213eaa; color: white; }
+.cover-content .share-status { left: auto; right: auto; }
+.gallery-label { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; }
+.story-copy h3, .blog-card .post-title, .trip-copy h4 { font: 600 1.05rem/1.35 var(--body); }
+.story-copy { padding: 1.1rem 1.35rem; }
+.story-links { margin: .4rem 0; }
+.walk-stops { margin-block: .65rem; }
+.walk-stops li { padding-block: .15rem; }
+.reference-fold, .guide-group summary { font-size: .85rem; }
+.reference-fold { margin-block: .55rem; }
+.reference-fold summary, .guide-group summary { cursor: pointer; font-weight: 600; color: var(--emerald); }
+.reference-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+.reference-grid .reference-fold { background: white; padding: .65rem 1rem; border: 1px solid var(--line); border-radius: .5rem; }
+.reference-grid .inline-links, .checklist-items .check-items { margin-top: .7rem; }
+.chapter-inner a { justify-content: center; }
+#business .feed-body::after { display: none; }
+@media (min-width: 768px) {
+  #destinations .story-post { grid-template-columns: 1.35fr 1fr; }
+  #destinations .story-copy { align-self: center; }
+}
+@media (max-width: 575px) {
+  .hero-bg.banner { min-height: 350px; padding-block: 1.1rem; }
+}
 @media print {
   .hero-bg::after, .chapter-flower, .trip-spread > img { display: none; }
   .trip-picks, .picks-intro h3, .picks-intro p { background: white; color: black; }
@@ -399,6 +430,8 @@ a.translation-link { display: inline-block; margin-block: .4rem .1rem; font-size
   .feed-body { padding-block: .7rem; }
   main > section { background-image: none; }
   .landscape-break, .feed-body::after { display: none; }
+  .hero-bg.banner { min-height: auto; padding: 0; }
+  .cover-content .cover-byline { color: black; }
   @page { margin: 14mm; }
   html, body { background: white !important; color: black !important; font-size: 10pt; }
   .container { max-width: none !important; padding-inline: 0; }

@@ -1,7 +1,6 @@
 <section class="blog section gems" id="hidden-gems" aria-labelledby="gems-title">
   {{ partial "chapter.html" (dict "id" "gems-title" "title" "Hidden gems") }}
   <div class="container feed-body">
-    <p class="feed-lede">These are the places we would linger. Each original below explains the walk, landscape or local experience that put it on the list.</p>
     <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-2 g-4">
     {{ range hugo.Data.gems }}
       {{ $place := index (where hugo.Data.map "id" .id) 0 }}
@@ -15,13 +14,11 @@
             {{ end }}
           </div>
           <div class="card-body">
-            <ul class="post-meta mb-2"><li>{{ .region }}</li></ul>
             <h3 class="h4 post-title">{{ .name }}</h3>
-            <p class="gem-time">{{ .crowd }}</p>
-            <p>{{ .body }}</p>
-            <p class="gem-why">{{ .why }}</p>
-            {{ if .time }}<p class="visit-note">{{ .time }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a></p>{{ end }}
-            {{ partial "source-note.html" .reference }}
+            <details class="reference-fold"><summary>Sources</summary>
+              {{ partial "source-note.html" .reference }}
+              {{ if .time }}<p class="visit-note">{{ .time }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a></p>{{ end }}
+            </details>
             <div class="inline-links mt-auto"><a href="{{ partial "amap.html" $place.zh }}">AMap ↗<span class="visually-hidden"> for {{ .name }}</span></a></div>
           </div>
         </article>

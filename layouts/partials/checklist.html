@@ -3,14 +3,13 @@
   <div class="container feed-body">
     <div class="row gx-3 gx-lg-5 gy-4">
       <div class="col-lg-4">
-        <p class="feed-lede">Our pre-departure list draws on <a href="#local-guides">travelers’ accounts</a> and the <a href="#essentials">official entry and payment guidance</a>. The emergency cash amount is a suggested backup. Your progress is saved in this browser.</p>
         <div class="check-progress"><p id="check-count" aria-live="polite">0 of 16 complete</p><progress id="check-progress" value="0" max="16" aria-label="Checklist completion"></progress></div>
         <button type="button" class="btn btn-outline-primary mt-3" id="reset-checklist" disabled>Reset checklist</button>
         <button type="button" class="btn btn-outline-primary mt-3" data-print>Print guide</button>
         <p id="storage-status" class="mt-2 mb-0 small" role="status"></p>
       </div>
       <div class="col-lg-8">
-        <div class="check-items">
+        <details class="reference-fold checklist-items"><summary>16 items</summary><div class="check-items">
         {{ range $group, $entry := hugo.Data.checklist }}
           <fieldset><legend>{{ index $entry 0 }}</legend>
             {{ range $number, $text := index $entry 1 }}
@@ -18,7 +17,7 @@
             {{ end }}
           </fieldset>
         {{ end }}
-        </div>
+        </div></details>
       </div>
     </div>
   </div>
