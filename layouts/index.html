@@ -7,7 +7,10 @@
   <div class="hero-shade"></div>
   <div class="container cover-content position-relative">
     <h1 id="hero-title">{{ site.Title }}</h1>
-    <p class="cover-byline">Made by Harvey Yang{{ with site.Params.recipient }} for {{ . }}{{ end }}</p>
+    <p class="cover-byline">
+      {{ with site.Params.recipient }}<span class="dedication-recipient"><em>For</em> {{ . }}</span>{{ end }}
+      <span class="dedication-author">Made by Harvey Yang</span>
+    </p>
     <div class="hero-actions">
       <a class="cover-icon" href="#explore" aria-label="Explore" title="Explore">{{ partial "icon.html" "down" }}</a>
       <button class="cover-icon" type="button" data-share aria-label="Copy link" title="Copy link">{{ partial "icon.html" "share" }}</button>

@@ -391,11 +391,15 @@ a.translation-link { display: inline-block; margin-block: .4rem .1rem; font-size
 }
 /* A small signed cover, followed by photographs and their primary sources. */
 .hero-bg.banner { min-height: clamp(300px, 48vw, 550px); align-items: flex-end; padding-block: 2rem; }
-.banner .cover-content h1 { margin: 0 0 .2rem; font: 400 clamp(1.45rem, 2.4vw, 2rem)/1.1 var(--display); letter-spacing: 0; }
-.cover-content .cover-byline { margin: 0; font-size: .81rem; font-weight: 500; color: white; }
+.banner .cover-content h1 { display: flex; align-items: center; gap: .75rem; margin: 0 0 .58rem; font: 600 .73rem/1.2 var(--body); letter-spacing: .17em; text-transform: uppercase; color: #fff5d9; }
+.banner .cover-content h1::after { content: ""; width: 2.75rem; height: 1px; background: #dbc38c; }
+.cover-content .cover-byline { display: grid; gap: .42rem; margin: 0; color: #fffdf6; text-shadow: 0 1px 8px #1422399c; }
+.dedication-recipient { font: 400 clamp(1.95rem, 3.6vw, 3rem)/1.08 var(--display); }
+.dedication-recipient em { font: italic .68em/1 Georgia, serif; color: #f7e4b7; }
+.dedication-author { font: 500 .77rem/1.45 var(--body); letter-spacing: .025em; }
 .cover-byline::before { content: none; }
-.hero-bg.banner .hero-shade { background: linear-gradient(0deg, #16213ec9, #16213e39 34%, #16213e08 70%); }
-.cover-content .hero-actions { margin-top: .6rem; gap: .5rem; }
+.hero-bg.banner .hero-shade { background: linear-gradient(0deg, #16213edc, #16213e5c 40%, #16213e08 72%); }
+.cover-content .hero-actions { margin-top: .95rem; gap: .5rem; }
 .cover-icon { display: inline-grid; place-items: center; padding: 0; width: 44px; height: 44px; border: 1px solid #ffffff75; border-radius: 50%; background: #16213e66; color: white; }
 .cover-icon:hover { background: #16213eaa; color: white; }
 .cover-content .share-status { left: auto; right: auto; }
@@ -431,7 +435,7 @@ a.translation-link { display: inline-block; margin-block: .4rem .1rem; font-size
   main > section { background-image: none; }
   .landscape-break, .feed-body::after { display: none; }
   .hero-bg.banner { min-height: auto; padding: 0; }
-  .cover-content .cover-byline { color: black; }
+  .banner .cover-content h1, .cover-content .cover-byline, .dedication-recipient em { color: black; text-shadow: none; }
   @page { margin: 14mm; }
   html, body { background: white !important; color: black !important; font-size: 10pt; }
   .container { max-width: none !important; padding-inline: 0; }
