@@ -60,7 +60,7 @@ a:hover { color: var(--amber); }
 .hero-photo { object-fit: cover; object-position: 50% 58%; }
 .hero-shade { background: linear-gradient(180deg, #0f34609c, #16213eb8 52%, #1a1a2ee6); }
 .text-shadow { text-shadow: 2px 2px 8px #0008; }
-.banner .eyebrow { color: #a7f3d0; }
+.cover-byline { margin: 0 0 1rem; color: #a7f3d0; font-weight: 600; font-size: clamp(.9rem, 2vw, 1.08rem); overflow-wrap: anywhere; }
 .banner h1 { color: inherit; font-size: clamp(3.8rem, 8vw, 7.5rem); letter-spacing: -.032em; line-height: .86; }
 .hero-subtitle { max-width: 490px; margin: 1.4rem auto 1.35rem; color: #f8fafc; font-size: clamp(.96rem, 2vw, 1.14rem); }
 .route-tags { gap: .42rem; margin-bottom: 1.35rem; }
@@ -302,6 +302,7 @@ main > section { padding-block: 0 !important; }
   .banner { padding: 0; min-height: auto; color: black; overflow: visible; background: white; display: block; }
   .banner h1 { font-size: 34pt; text-shadow: none; }
   .hero-subtitle { font-size: 10pt; margin: .5rem 0; color: black; }
+  .cover-byline { color: black; margin-bottom: .35rem; }
   .section, .trip-overview { padding-block: .8rem; background: white !important; }
   .section-heading { margin-bottom: .6rem; }
   h2 { font-size: 24pt; }

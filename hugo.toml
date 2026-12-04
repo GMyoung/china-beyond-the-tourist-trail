@@ -5,6 +5,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
 enableRobotsTXT = true
 
 [params]
+recipient = "Leslie Aguilar"
 description = "Find a hillside teahouse in Chongqing, follow a stream through Zhangjiajie, or wander a waterfall village in Hunan. Where would you like to start?"
 reviewed = "December 4, 2026"
 
