@@ -22,7 +22,7 @@
       <span>{{ .publisher }}</span>
       <div class="source-actions">
         {{ if eq .lang "en" }}<a class="original-link" href="{{ .url }}">Read in English ↗</a>
-        {{ else }}{{ partial "translate-page.html" .url }}<a class="original-link" href="{{ .url }}">Open original ↗</a>{{ end }}
+        {{ else }}{{ partial "english-note.html" (dict "title" .english "body" .note "excerpt" .excerpt) }}<a class="original-link" href="{{ .url }}">Open original ↗</a>{{ end }}
       </div>
     </div>
     {{ end }}
@@ -67,7 +67,7 @@
           <small>{{ $g.crowd }}</small>
           <h4>{{ $g.name }}</h4>
           <p>{{ $g.why }}</p>
-          <div class="links"><a href="{{ partial "amap.html" $place.zh }}">Open map ↗</a><a href="{{ $g.source }}">{{ if in $g.source "bilibili.com" }}Watch video{{ else }}Read source{{ end }} ↗</a>{{ if and (ne $g.id "yangjiajie") (not (in $g.source "bilibili.com")) }}{{ partial "translate-page.html" $g.source }}{{ end }}</div>
+          <div class="links"><a href="{{ partial "amap.html" $place.zh }}">Open map ↗</a><a href="{{ $g.source }}">{{ if in $g.source "bilibili.com" }}Watch video{{ else }}Read source{{ end }} ↗</a>{{ if and (ne $g.id "yangjiajie") (not (in $g.source "bilibili.com")) }}{{ partial "english-note.html" (dict "body" $g.body) }}{{ end }}</div>
         </div>
       </article>
       {{ end }}

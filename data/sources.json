@@ -3,9 +3,13 @@
     "url": "https://post.smzdm.com/p/axkwwkq3/",
     "original": "重庆渝中老城半日游：七星岗民国历史与慢生活Citywalk攻略",
     "publisher": "旺旺小仙贝 · RedNote, via SMZDM",
-    "note": "The writer traces a half-day loop from Qixinggang to the park and old teahouse, then back to the metro.",
+    "note": "Start at Qixinggang metro and climb to Red Star Pavilion for views over Yuzhong. The old teahouse nearby occupies a former railway office. Order a bowl of tea, then walk back toward the station for lunch at Huiniang Xiafancai.",
     "lang": "zh-Hans",
-    "english": "A half-day in old Yuzhong: history and slow living around Qixinggang"
+    "english": "A half-day in old Yuzhong: history and slow living around Qixinggang",
+    "excerpt": {
+      "original": "一把藤椅、一杯盖碗茶就是一下午",
+      "translation": "A wicker chair and a lidded bowl of tea are all you need for an afternoon."
+    }
   },
   "art": {
     "url": "https://www.bilibili.com/video/BV1tM4y1h7Zg/",
@@ -27,9 +31,13 @@
     "url": "https://www.zhihu.com/tardis/bd/ans/704080235",
     "original": "重庆有哪些可以安静呆一下午的地方？",
     "publisher": "Zhihu · Chongqing walking notes",
-    "note": "The writer links the Huangge trail and Laojundong in a walk on Nanshan.",
+    "note": "For a hillside afternoon, the writer suggests starting at Shangxinjie, climbing the Huangge Ancient Trail and visiting Laojundong and the former home of writer Sanmao. For a flatter outing, walk Nanbin Road beside the Yangtze.",
     "lang": "zh-Hans",
-    "english": "Where in Chongqing can you spend a quiet afternoon?"
+    "english": "Where in Chongqing can you spend a quiet afternoon?",
+    "excerpt": {
+      "original": "从上新街的黄葛古道拾级而上",
+      "translation": "From Shangxinjie, climb the stone steps of the Huangge Ancient Trail."
+    }
   },
   "park": {
     "url": "https://whhlyt.hunan.gov.cn/whhlyt/english/Tourism/NationalForestParks/202205/t20220530_24762927.html",
@@ -42,23 +50,31 @@
     "url": "https://zhuanti.mct.gov.cn/dhxlsfn2022/hunan/detail/2378.html",
     "original": "游千年古镇·赏土家风情",
     "publisher": "Chinese Ministry of Culture and Tourism",
-    "note": "The guide describes Tujia stilt houses on both banks of the waterfall and the transfer from Furongzhen station.",
+    "note": "From Furongzhen station, take a local shuttle to the old town. Tujia stilt houses line both sides of the waterfall. A local dish to look for is mi doufu, soft rice tofu.",
     "lang": "zh-Hans",
-    "english": "Discover Tujia culture in an ancient town"
+    "english": "Discover Tujia culture in an ancient town",
+    "excerpt": {
+      "original": "挂在瀑布上的千年古镇",
+      "translation": "A thousand-year-old town hanging over a waterfall."
+    }
   },
   "canyon": {
     "url": "https://www.hfpsly.com/problem.html",
     "original": "常见问题",
     "publisher": "Pingshan Canyon operator",
-    "note": "The operator describes the boat crossing, the steps back up and the road connections to Hefeng and Enshi.",
+    "note": "From Hefeng town, the operator estimates a 20-minute drive to the canyon. The standard route descends more than 1,900 steps, crosses the gorge by boat and climbs more than 600 steps to the exit. Allow about two to three hours. Heavy rain can close the route.",
     "lang": "zh-Hans",
-    "english": "Frequently asked questions"
+    "english": "Frequently asked questions",
+    "excerpt": {
+      "original": "下船后有600多级上山台阶",
+      "translation": "After you get off the boat, there are more than 600 steps back up."
+    }
   },
   "dunes": {
     "url": "https://www.gswbj.gov.cn/a/2026/09/24/29645.html",
     "original": "金秋双节游｜甘肃这些地方和线路准备好了！",
     "publisher": "Gansu provincial tourism department",
-    "note": "Its desert route includes Mingsha Mountain and Crescent Lake in Dunhuang.",
+    "note": "For desert scenery near Dunhuang, the provincial guide lists the singing dunes of Mingsha Mountain, Crescent Lake and the wind-carved rock formations of the Yadan geopark.",
     "lang": "zh-Hans",
     "english": "Gansu’s destinations and routes for the autumn holidays"
   },
@@ -77,5 +93,13 @@
     "note": "The opening report documents the high-speed connection between Chongqing and Zhangjiajie.",
     "lang": "zh-Hans",
     "english": "The Chongqing East–Qianjiang section of the Chongqing–Xiamen high-speed railway opens"
+  },
+  "visitor": {
+    "url": "https://www.hfpsly.com/intro/14.html",
+    "original": "游客须知",
+    "publisher": "Pingshan Canyon operator",
+    "lang": "zh-Hans",
+    "english": "Pingshan Canyon visitor information",
+    "note": "Book through an authorized seller and save your booking QR code for the entrance. Bring identification. The operator lists the one-way sightseeing boat as part of the standard visit. Photo boats cost extra. Check the latest notice for entry hours."
   }
 }

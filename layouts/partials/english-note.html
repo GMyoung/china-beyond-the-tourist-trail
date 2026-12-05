@@ -1,0 +1,10 @@
+<details class="english-note" lang="en">
+  <summary>English summary</summary>
+  <div class="english-copy">
+    {{ with .title }}<strong>{{ . }}</strong>{{ end }}
+    <p>{{ .body }}</p>
+    {{ with .excerpt }}
+    <blockquote><span lang="zh-Hans">{{ .original }}</span><br>{{ .translation }}</blockquote>
+    {{ end }}
+  </div>
+</details>

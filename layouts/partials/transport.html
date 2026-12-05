@@ -6,7 +6,12 @@
   {{ with .time }}<p class="tp-time">{{ . }}</p>{{ end }}
   <div class="links">
     <a href="{{ .url }}">{{ .sourceName }} ↗</a>
-    {{ if and .english (not (in .url "bilibili.com")) }}{{ partial "translate-page.html" .url }}{{ end }}
+    {{ if .english }}
+      {{ $matching := where hugo.Data.sources "url" .url }}
+      {{ $note := .time | default .detail }}
+      {{ with $matching }}{{ $note = (index . 0).note }}{{ end }}
+      {{ partial "english-note.html" (dict "title" .english "body" $note) }}
+    {{ end }}
     {{ with .action }}<a href="{{ . }}">Booking or operator ↗</a>{{ end }}
   </div>
 </div>

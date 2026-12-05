@@ -61,7 +61,7 @@
       <h3 class="tier">Internet &amp; SIMs</h3>
       <div class="linklist"><a href="https://www.gov.uk/foreign-travel-advice/china/safety-and-security#internet-access">Internet access guidance ↗</a><a href="https://en.nia.gov.cn/n147428/n147498/n147775/n147920/c159192/part/159200.pdf#page=11">NIA SIM registration guidance ↗</a><a href="https://en.greatfire.org/domain/github.io">GitHub Pages network measurements ↗</a></div>
       <h3 class="tier">Bookings</h3>
-      <div class="linklist"><a href="https://www.12306.cn/en/faq.html?item=1">Railway passport FAQ ↗</a><a href="https://www.hfpsly.com/intro/14.html">Pingshan visitor information ↗</a>{{ partial "translate-page.html" "https://www.hfpsly.com/intro/14.html" }}</div>
+      <div class="linklist"><a href="https://www.12306.cn/en/faq.html?item=1">Railway passport FAQ ↗</a><a href="https://www.hfpsly.com/intro/14.html">Pingshan visitor information ↗</a>{{ with hugo.Data.sources.visitor }}{{ partial "english-note.html" (dict "title" .english "body" .note) }}{{ end }}</div>
       <h3 class="tier">Business travel</h3>
       <div class="linklist"><a href="https://consular.mfa.gov.cn/VISA/">Consular office ↗</a><a href="https://www.nia.gov.cn/n741440/n741577/c1829939/content.html">Visa waiver FAQ · English / 中文 ↗</a><a href="https://www.trip.com/guide/info/china-business-travel-guide.html">Trip.com · Receipts &amp; invoices ↗</a></div>
     </div>

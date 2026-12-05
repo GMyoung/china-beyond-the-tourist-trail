@@ -83,25 +83,34 @@ button { cursor: pointer; touch-action: manipulation; }
 .chip-zh { font-family: var(--han); font-size: 1rem; line-height: 1; }
 .icon-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .14); color: inherit; }
 .links { display: flex; flex-wrap: wrap; gap: .2rem 1rem; font-size: .88rem; }
-.links a, .translation-link { color: var(--jade); font-weight: 560; text-underline-offset: 3px; }
+.links a { color: var(--jade); font-weight: 560; text-underline-offset: 3px; }
 
 .stop-source { display: grid; gap: .45rem; }
 .stop-source > span { font-size: .83rem; font-weight: 580; color: var(--muted); }
 .source-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; }
-.source-actions a, a.translation-link {
+.source-actions a, .english-note > summary {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; max-width: 100%; padding: .48rem .9rem; border-radius: .65rem;
   font: 600 .85rem/1.3 var(--body); text-decoration: none; justify-self: start;
 }
 .original-link { border: 1px solid var(--jade); color: var(--jade); }
-a.translation-link, .links a.translation-link, .linklist a.translation-link {
-  display: inline-flex; padding: .48rem .9rem; margin-block: .15rem;
-  color: white; background: var(--jade); border: 1px solid var(--jade); text-decoration: none;
+.english-note { max-width: 100%; min-width: 0; }
+.english-note[open] { flex-basis: 100%; }
+.english-note > summary {
+  width: fit-content; gap: .55rem; cursor: pointer; list-style: none;
+  color: white; background: var(--jade); border: 1px solid var(--jade);
 }
+.english-note > summary::-webkit-details-marker { display: none; }
+.english-note > summary::after { content: "+"; font: 500 1.1rem/1 var(--body); }
+.english-note[open] > summary::after { content: "−"; }
+.english-copy { max-width: 60ch; padding: .8rem 1rem; margin-top: .45rem; border-left: 2px solid var(--jade); background: var(--paper-2); font-size: .94rem; line-height: 1.55; }
+.english-copy blockquote { margin: .7rem 0 0; font-style: italic; }
+.english-copy blockquote span { color: var(--muted); font-style: normal; }
+.english-copy > strong { display: block; margin-bottom: .3rem; }
 .links a, .public-copy { display: inline-flex; align-items: center; min-height: 44px; }
 .source-note > .public-copy { justify-self: start; color: var(--jade); }
 @media (hover: hover) {
-  a.translation-link:hover { filter: brightness(.85); }
+  .english-note > summary:hover { filter: brightness(.85); }
   .original-link:hover { background: rgba(44, 110, 88, .09); }
 }
 
@@ -322,18 +331,17 @@ a.translation-link, .links a.translation-link, .linklist a.translation-link {
 
 .fold { border-top: 1px solid var(--line); }
 .fold:last-of-type { border-bottom: 1px solid var(--line); }
-.fold summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
-.fold summary::-webkit-details-marker { display: none; }
-.fold summary::after { content: "+"; font: 300 1.5rem/1 var(--body); color: var(--muted); transition: transform .3s var(--ease); }
-.fold[open] summary::after { transform: rotate(45deg); }
-.fold summary span { margin: 0 .6rem 0 auto; font-size: .8rem; font-weight: 500; color: var(--muted); }
+.fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-weight: 600; cursor: pointer; list-style: none; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "+"; font: 300 1.5rem/1 var(--body); color: var(--muted); transition: transform .3s var(--ease); }
+.fold[open] > summary::after { transform: rotate(45deg); }
+.fold > summary span { margin: 0 .6rem 0 auto; font-size: .8rem; font-weight: 500; color: var(--muted); }
 .fold > :not(summary) { animation: fadeup .5s var(--ease); }
 .fold > ul { padding-left: 1.1rem; font-size: .85rem; }
 .fold > p { font-size: .88rem; color: var(--muted); margin-bottom: .8rem; }
 .source-note { display: grid; gap: .2rem; padding: 0 0 1.1rem; font-size: .9rem; }
 .source-note > a:first-child { display: flex; align-items: center; gap: .3em; min-height: 44px; width: fit-content; font-weight: 620; color: var(--jade); text-underline-offset: 3px; }
 .source-note cite { font-style: normal; color: var(--muted); font-size: .85rem; }
-.source-note .translated-title { font-style: italic; }
 .source-note p { color: var(--muted); line-height: 1.5; }
 
 /* Stamps and moments */
