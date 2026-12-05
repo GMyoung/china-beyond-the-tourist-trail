@@ -1,8 +1,7 @@
 <section class="journal" id="journal" data-now="{{ .first }}’s journal" aria-labelledby="journal-title">
   <div class="journal-inner">
-    <p class="eyebrow rise">Your journal</p>
-    <h2 id="journal-title" class="rise">{{ .first }}’s China</h2>
-    <p class="rise">Every stamp and moment you add collects here. It is saved on this phone and only you can see it. Share one with a friend, or save a copy of the whole journal to keep.</p>
+    <h2 id="journal-title" class="rise">{{ .first }}’s journal</h2>
+    <p class="rise">Saved on this device. Export a copy to keep.</p>
     <div class="passport rise">
       {{ range hugo.Data.destinations }}
       <button class="stamp" type="button" data-visit="{{ .id }}" aria-pressed="false" aria-label="Stamp {{ .name }} as visited">
@@ -15,7 +14,7 @@
       <button class="chip solid" type="button" data-compose="photo">{{ partial "icon.html" "plus" }} Add a moment</button>
       <button class="chip light" type="button" id="export-journal" hidden>{{ partial "icon.html" "book" }} Save a copy</button>
     </div>
-    <p class="journal-empty" id="journal-empty">Nothing here yet. Your first photo will land here.</p>
+    <p class="journal-empty" id="journal-empty">No moments yet.</p>
     <div class="moments wide" data-moments="*"></div>
   </div>
 </section>

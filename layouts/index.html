@@ -15,35 +15,30 @@
       <p class="cover-for"><em>For</em> {{ site.Params.recipient }}</p>
       <p class="cover-by">Made by Harvey Yang</p>
     </div>
-    <a class="scroll-cue" href="#welcome"><span>Scroll to set off</span>{{ partial "icon.html" "down" }}</a>
+    <a class="scroll-cue" href="#welcome"><span>Explore</span>{{ partial "icon.html" "down" }}</a>
     {{ with index hugo.Data.photos "zhangjiajie" }}<a class="photo-credit" href="{{ .source }}">Photo · {{ .author }} ↗</a>{{ end }}
   </header>
 
-  <section class="panel welcome" id="welcome" data-now="How it works" aria-labelledby="welcome-title">
-    <p class="eyebrow rise">How this guide works</p>
-    <h2 id="welcome-title" class="rise">Scroll the route.<br>Keep the trip.</h2>
-    <p class="lede rise">Five stops from Chongqing to a canyon in Hubei, in the order you would travel them. When you get somewhere, stamp it and add a photo, a selfie, what you ate or a few words. It all stays on this phone, so by the end the guide is your travel journal.</p>
+  <section class="panel welcome" id="welcome" data-now="Trip tools" aria-labelledby="welcome-title">
+    <h2 id="welcome-title" class="rise">Trip tools</h2>
     <div class="quick">
       <button class="quick-card rise" type="button" data-open="sheet-prepare" style="--i:0">
         <span class="quick-icon">{{ partial "icon.html" "check" }}</span>
         <strong>Before you fly</strong>
-        <span>Checklist, apps to download, entry and payments.</span>
+        <span>Checklist, apps &amp; entry</span>
         <em><b data-count="checks">0</b> of <b data-count="checks-total">16</b> ready</em>
       </button>
       <button class="quick-card rise" type="button" data-open="sheet-trip" style="--i:1">
         <span class="quick-icon">{{ partial "icon.html" "compass" }}</span>
         <strong>On the trip</strong>
-        <span>Chinese names for drivers, how to get to each stop, what to know there.</span>
-        <em>Opens at the stop you are reading</em>
+        <span>Driver cards &amp; transfers</span>
       </button>
       <button class="quick-card rise" type="button" data-jump="journal" style="--i:2">
         <span class="quick-icon">{{ partial "icon.html" "camera" }}</span>
         <strong>{{ $first }}’s journal</strong>
-        <span>Photos, selfies, meals and notes, saved as you go.</span>
         <em><b data-count="moments">0</b> moments · <b data-count="stamps">0</b> of {{ len $dest }} stamps</em>
       </button>
     </div>
-    <p class="hint rise">These three are always one tap away in the bar at the bottom of the screen.</p>
   </section>
 </div>
 
@@ -61,9 +56,8 @@
   <div class="hills mid" aria-hidden="true"></div>
   <div class="hills near" aria-hidden="true"></div>
   <div class="leg-copy">
-    <p class="eyebrow rise">For another trip</p>
-    <h3 class="rise">Far to the northwest, the Silk Road</h3>
-    <p class="leg-time rise">{{ index $far.notes 1 }}</p>
+    <p class="eyebrow rise">Separate trip</p>
+    <h3 class="rise">The Silk Road</h3>
   </div>
 </section>
 {{ partial "stop.html" (dict "d" $far "label" "Another trip") }}

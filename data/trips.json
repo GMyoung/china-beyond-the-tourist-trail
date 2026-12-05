@@ -1,9 +1,9 @@
 [
   {
-    "title": "City streets, forest trails and a waterfall",
+    "title": "City, forest & falls",
     "route": "Chongqing → Zhangjiajie → Furong",
     "why": "Our first pick for Leslie. You can have tea in an old Chongqing neighborhood, walk beneath the pillars and sleep beside a waterfall, with trains connecting the three destinations.",
-    "tradeoff": "You still need road transfers between stations, park gates and the old town.",
+    "tradeoff": "Take the train, then a local ride to the park or old town.",
     "target": "itinerary",
     "action": "See the rail connections",
     "photo": "furong-morning",
@@ -13,10 +13,10 @@
     ]
   },
   {
-    "title": "A city break built around the table",
+    "title": "Tea & street food",
     "route": "Qixinggang & Huangjueping · Chongqing",
     "why": "Choose this if you would rather linger over tea and douhua rice than change hotels. Walk the park loop and save a separate outing for the painted streets and Jiaotong Teahouse.",
-    "tradeoff": "The two neighborhoods are separate. Travel across town between walks.",
+    "tradeoff": "Give each neighborhood its own walk.",
     "target": "chongqing",
     "action": "Open the city walk",
     "photo": "teahouse",
@@ -26,10 +26,10 @@
     ]
   },
   {
-    "title": "A journey into the gorge",
+    "title": "Canyon by boat",
     "route": "Rongmei → Pingshan Canyon → Enshi",
     "why": "Choose this if walking down into a canyon and crossing it by boat is the experience you want most. Staying in Rongmei gives you a nearby base before continuing to Enshi.",
-    "tradeoff": "Confirm the open route and both pickups. Coming from Furong adds a mountain-road transfer.",
+    "tradeoff": "Confirm the route and both pickups before leaving.",
     "target": "pingshan",
     "action": "Read the canyon guide",
     "photo": "pingshan-water",
@@ -38,10 +38,10 @@
     ]
   },
   {
-    "title": "Desert dunes and painted caves",
+    "title": "Dunes & cave art",
     "route": "Dunhuang · Gansu",
     "why": "Choose this as a separate Silk Road journey if cave art and desert landscapes are your priorities. Pair Mingsha Mountain and Crescent Lake with a reserved Mogao visit.",
-    "tradeoff": "Plan transport to northwestern Gansu separately from the Chongqing and Hunan rail route.",
+    "tradeoff": "Make this a separate trip. Reserve Mogao Caves ahead.",
     "target": "dunhuang",
     "action": "Read the Dunhuang guide",
     "photo": "dunhuang",

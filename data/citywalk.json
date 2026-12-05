@@ -1,22 +1,22 @@
 [
   {
-    "name": "Start at Qixinggang metro station",
+    "name": "Qixinggang metro",
     "zh": "七星岗地铁站",
-    "body": "At street level, set Pipa Mountain Park as your walking destination. Expect an uphill approach through Yuzhong."
+    "body": "Follow the uphill streets toward Pipa Mountain Park."
   },
   {
-    "name": "Climb Pipa Mountain Park",
+    "name": "Pipa Mountain Park",
     "zh": "枇杷山公园",
-    "body": "Inside the park, follow the steps to Red Star Pavilion (红星亭). Look back across the rooftops before heading down for tea."
+    "body": "Climb to Red Star Pavilion (红星亭) for rooftop views."
   },
   {
-    "name": "Order tea at Pipa Mountain Old Teahouse",
+    "name": "Pipa Mountain Old Teahouse",
     "zh": "枇杷山老茶馆",
-    "body": "Look for the old railway office building near the park. Order a lidded bowl of tea, or show the staff the words 盖碗茶. Jiaotong Teahouse is in another neighborhood."
+    "body": "In the old railway office, ask for 盖碗茶, tea in a lidded bowl."
   },
   {
-    "name": "Finish back at Qixinggang",
+    "name": "Back to Qixinggang",
     "zh": "七星岗地铁站",
-    "body": "Return to the metro, or stay for a meal nearby. The local writer suggests Huiniang Xiafancai (惠孃下饭菜) near the station."
+    "body": "For lunch near the metro, the writer suggests Huiniang Xiafancai (惠孃下饭菜)."
   }
 ]

@@ -6,7 +6,7 @@
   {{ with .time }}<p class="tp-time">{{ . }}</p>{{ end }}
   <div class="links">
     <a href="{{ .url }}">{{ .sourceName }} ↗</a>
-    {{ if .english }}{{ partial "translate-page.html" .url }}{{ end }}
+    {{ if and .english (not (in .url "bilibili.com")) }}{{ partial "translate-page.html" .url }}{{ end }}
     {{ with .action }}<a href="{{ . }}">Booking or operator ↗</a>{{ end }}
   </div>
 </div>

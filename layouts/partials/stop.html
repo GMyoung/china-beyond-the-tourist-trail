@@ -13,12 +13,24 @@
 
   <div class="panel stop-body">
     <p class="lede rise">{{ $d.intro }}</p>
-    {{ with $d.gem }}{{ with index (where hugo.Data.gems "id" .) 0 }}{{ if .time }}<p class="fact rise">{{ .time }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a></p>{{ end }}{{ end }}{{ end }}
+    {{ $primary := index hugo.Data.sources (index $d.sources 0) }}
+    {{ with $d.gem }}{{ with index (where hugo.Data.gems "id" .) 0 }}
+    {{ if .time }}<p class="fact rise">{{ .time }}{{ if ne .timingUrl $primary.url }} <a href="{{ .timingUrl }}">{{ .timingSource }} ↗</a>{{ end }}</p>{{ end }}
+    {{ end }}{{ end }}
+    {{ with $primary }}
+    <div class="stop-source rise">
+      <span>{{ .publisher }}</span>
+      <div class="source-actions">
+        {{ if eq .lang "en" }}<a class="original-link" href="{{ .url }}">Read in English ↗</a>
+        {{ else }}{{ partial "translate-page.html" .url }}<a class="original-link" href="{{ .url }}">Open original ↗</a>{{ end }}
+      </div>
+    </div>
+    {{ end }}
 
     <div class="chips rise">
-      <a class="chip solid" href="{{ partial "amap.html" $d.mapName }}">{{ partial "icon.html" "pin" }} AMap</a>
-      <button class="chip" type="button" data-open="sheet-trip" data-place="{{ $d.id }}">{{ partial "icon.html" "compass" }} Getting here &amp; tips</button>
-      <button class="chip" type="button" data-bigname="{{ $d.mapName }}" data-en="{{ $d.start }}"><span lang="zh-Hans" class="chip-zh">文</span> Show name</button>
+      <a class="chip solid" href="{{ partial "amap.html" $d.mapName }}">{{ partial "icon.html" "pin" }} Open map ↗</a>
+      <button class="chip" type="button" data-open="sheet-trip" data-place="{{ $d.id }}">{{ partial "icon.html" "compass" }} Travel tips</button>
+      <button class="chip" type="button" data-bigname="{{ $d.mapName }}" data-en="{{ $d.start }}"><span lang="zh-Hans" class="chip-zh">文</span> Chinese name</button>
     </div>
 
     {{ if eq $d.id "chongqing" }}
@@ -55,7 +67,7 @@
           <small>{{ $g.crowd }}</small>
           <h4>{{ $g.name }}</h4>
           <p>{{ $g.why }}</p>
-          <div class="links"><a href="{{ partial "amap.html" $place.zh }}">AMap ↗</a><a href="{{ $g.source }}">Source ↗</a></div>
+          <div class="links"><a href="{{ partial "amap.html" $place.zh }}">Open map ↗</a><a href="{{ $g.source }}">{{ if in $g.source "bilibili.com" }}Watch video{{ else }}Read source{{ end }} ↗</a>{{ if and (ne $g.id "yangjiajie") (not (in $g.source "bilibili.com")) }}{{ partial "translate-page.html" $g.source }}{{ end }}</div>
         </div>
       </article>
       {{ end }}
@@ -63,7 +75,7 @@
     {{ end }}
 
     <details class="fold">
-      <summary>Sources</summary>
+      <summary>Source notes</summary>
       {{ range $d.sources }}{{ partial "source-note.html" . }}{{ end }}
       {{ if eq $d.id "chongqing" }}{{ range slice "art" "trail" "temple" }}{{ partial "source-note.html" . }}{{ end }}{{ end }}
     </details>

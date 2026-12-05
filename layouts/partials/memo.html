@@ -3,10 +3,6 @@
     <span class="stamp-zh" lang="zh-Hans">{{ .zh }}</span>
     <span class="stamp-date" data-visit-date="{{ .id }}">tap to stamp</span>
   </button>
-  <div class="memo-copy">
-    <h3>Made it here?</h3>
-    <p>Stamp it, then add what you saw and what you ate.</p>
-  </div>
   <div class="memo-actions">
     <button class="chip" type="button" data-compose="photo" data-place="{{ .id }}">{{ partial "icon.html" "camera" }} Photo</button>
     <button class="chip" type="button" data-compose="selfie" data-place="{{ .id }}">{{ partial "icon.html" "selfie" }} Selfie</button>

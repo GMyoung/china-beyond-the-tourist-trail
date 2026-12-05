@@ -8,7 +8,7 @@
     <p class="eyebrow rise">{{ $t.mode }}</p>
     <h3 class="rise">{{ $t.title }}</h3>
     {{ with $t.time }}<p class="leg-time rise">{{ . }}</p>{{ end }}
-    <button class="chip light rise" type="button" data-open="sheet-trip" data-place="{{ $d.id }}">How to do this leg {{ partial "icon.html" "arrow" }}</button>
+    <button class="chip light rise" type="button" data-open="sheet-trip" data-place="{{ $d.id }}">Transfer details {{ partial "icon.html" "arrow" }}</button>
   </div>
   <div class="track" aria-hidden="true"><div class="runner">{{ partial "vehicle.html" $d.legKind }}</div></div>
   <div class="ground" aria-hidden="true"></div>

@@ -48,7 +48,7 @@
         <li id="app-{{ .id }}">
           <img src="{{ $asset.path | relURL }}" alt="" width="52" height="52" loading="lazy">
           <div><h4>{{ .name }}</h4><p>{{ .description }}</p>
-            <div class="links"><a href="{{ $asset.store }}" aria-label="Download {{ .name }} for iPhone">App Store ↗</a>{{ with $asset.android }}<a href="{{ . }}">Android ↗</a>{{ end }}<a href="{{ .url }}">Publisher ↗</a></div>
+            <div class="links"><a href="{{ $asset.store }}" aria-label="Download {{ .name }} for iPhone">Get for iPhone ↗</a>{{ with $asset.android }}<a href="{{ . }}">Get for Android ↗</a>{{ end }}<a href="{{ .url }}">Publisher ↗</a></div>
           </div>
         </li>{{ end }}
       </ul>{{ end }}
@@ -77,7 +77,7 @@
     {{ range $i, $d := $dest }}
     <section data-trip-panel="{{ .id }}"{{ if ne $i 0 }} hidden{{ end }}>
       <button class="namecard" type="button" data-bigname="{{ .mapName }}" data-en="{{ .start }}">
-        <small>Show this to a driver · tap to enlarge</small>
+        <small>Tap to show your driver</small>
         <span lang="zh-Hans">{{ .mapName }}</span>
         <em>{{ .start }}</em>
       </button>
